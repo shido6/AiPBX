@@ -291,6 +291,11 @@ $obsStates = [
                         <input type="text" class="form-control" name="greg_relief_name" maxlength="30" value="<?php echo $h($greg['relief_name']); ?>">
                     </div>
                     <div class="form-group">
+                        <label class="form-label"><?php echo t('ai_voip_engineer.relief_hours_label'); ?></label>
+                        <input type="text" class="form-control" name="greg_relief_hours" value="<?php echo $h($greg['relief_hours']); ?>" placeholder="<?php echo t('ai_voip_engineer.relief_hours_hint'); ?>" pattern="^\d{2}:\d{2}-\d{2}:\d{2}$">
+                        <div class="u-muted u-fs-11 u-mt-4"><?php echo t('ai_voip_engineer.relief_hours_help'); ?></div>
+                    </div>
+                    <div class="form-group">
                         <label class="form-label"><?php echo t('ai_voip_engineer.relief_source_label'); ?></label>
                         <select class="form-control" name="greg_relief_model_source">
                             <?php foreach ($sources as $id => $label): ?>

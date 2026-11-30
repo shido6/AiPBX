@@ -182,12 +182,13 @@ final class GregServiceTest extends TestCase
         $this->assertSame('Mahir Gul', GregService::settings()['relief_name'], 'nothing was half-saved');
     }
 
-    public function testQuietHoursHandThePhonesToTheReliefEngineerWithItsOwnModel(): void
+    public function testReliefHoursHandThePhonesToTheReliefEngineerWithItsOwnModel(): void
     {
         $this->set([
             'enabled' => '1', 'name' => 'Greg', 'model_source' => 'bigpickle',
             'relief_enabled' => '1', 'relief_name' => 'Mahir Gul', 'relief_model_source' => 'ling',
             'quiet_hours' => date('H:i', time() - 60) . '-' . date('H:i', time() + 3600),
+            'relief_hours' => date('H:i', time() - 60) . '-' . date('H:i', time() + 3600),
         ]);
         GregHandoffService::clear();
 
@@ -431,6 +432,22 @@ final class GregServiceTest extends TestCase
         $back = GregService::counterpart(['key' => 'relief', 'name' => 'Mahir Gul', 'source' => 'system']);
         $this->assertSame('Greg', $back['name']);
         $this->assertSame('bigpickle', $back['source']);
+    }
+
+    public function testReliefHoursAreSavedSeparatelyFromQuietHours(): void
+    {
+        GregService::save([
+            'greg_name' => 'Greg',
+            'greg_quiet_hours' => '22:00-07:00',
+            'greg_relief_hours' => '01:00-05:00',
+            'greg_relief_name' => 'Mahir Gul',
+            'greg_relief_enabled' => '1',
+        ]);
+
+        $s = GregService::settings();
+        $this->assertSame('22:00-07:00', $s['quiet_hours']);
+        $this->assertSame('01:00-05:00', $s['relief_hours'],
+            'the relief shift has its own setting');
     }
 
     public function testTheCouncilCanBeTurnedOffInTheSettings(): void
