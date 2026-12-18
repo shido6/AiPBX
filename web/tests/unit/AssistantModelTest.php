@@ -16,16 +16,14 @@ require_once __DIR__ . '/../../src/services/ai/AssistantModel.php';
  */
 final class AssistantModelTest extends TestCase
 {
-    public function testPluginLayerIsAbsentWithoutAPluginLoader(): void
+    public function testPluginLayerIsSilentWhenTheAssistantPluginIsOff(): void
     {
-        $this->assertFileDoesNotExist(
-            dirname(__DIR__, 2) . '/src/core/PluginManager.php',
-            'the guard is only meaningful while the core has no plugin loader'
-        );
 
+        // This fork carries the plugin loader, so the guard is tested with the
+        // plugin off: no layer, not a fatal.
         $method = new ReflectionMethod(AssistantModel::class, 'pluginChat');
 
-        $this->assertNull($method->invoke(null), 'a missing loader must yield no layer, not a fatal');
+        $this->assertNull($method->invoke(null), 'a disabled plugin must yield no layer, not a fatal');
     }
 
     public function testLayersSurviveWithoutAPluginLoader(): void
