@@ -62,9 +62,9 @@ final class GregTurnService
                 $turnId,
                 $actionId !== '' ? $actionId : null,
                 hash('sha256', $question),
-                (string) ($duty['key'] ?? ''),
-                (string) ($duty['name'] ?? ''),
-                (string) ($duty['source'] ?? ''),
+                (string) $duty['key'],
+                (string) $duty['name'],
+                (string) $duty['source'],
             ]);
             return null;
         } catch (\PDOException $e) {
@@ -121,8 +121,8 @@ final class GregTurnService
             );
             $st->execute([
                 json_encode($out, JSON_UNESCAPED_UNICODE),
-                (string) ($duty['key'] ?? ''),
-                (string) ($duty['name'] ?? ''),
+                (string) $duty['key'],
+                (string) $duty['name'],
                 $source,
                 $reviewer,
                 $reviewerSource,
@@ -151,9 +151,9 @@ final class GregTurnService
             );
             $st->execute([
                 mb_substr($error, 0, 500),
-                (string) ($duty['key'] ?? ''),
-                (string) ($duty['name'] ?? ''),
-                (string) ($duty['source'] ?? ''),
+                (string) $duty['key'],
+                (string) $duty['name'],
+                (string) $duty['source'],
                 $turnId,
             ]);
         } catch (\Throwable $e) {
@@ -162,8 +162,8 @@ final class GregTurnService
 
         $label = sprintf(
             '%s failed on %s (turn %s): %s',
-            (string) ($duty['name'] ?? 'Engineer'),
-            self::sourceLabel((string) ($duty['source'] ?? '')),
+            (string) $duty['name'],
+            self::sourceLabel((string) $duty['source']),
             $turnId,
             mb_substr($error, 0, 160)
         );
@@ -177,7 +177,7 @@ final class GregTurnService
     private static function audit(string $turnId, array $duty, string $source, array $out): void
     {
         $label = sprintf('%s answered on %s (turn %s)',
-            (string) ($duty['name'] ?? 'Engineer'),
+            (string) $duty['name'],
             self::sourceLabel($source),
             $turnId);
         if (!empty($out['council']['with'])) {
