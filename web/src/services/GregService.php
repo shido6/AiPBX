@@ -1,9 +1,9 @@
 <?php
 /**
- * AI → VoIP Engineer: "Greg", the entity that watches over the phone system.
+ * AI → VoIP Engineer: "Aster", the entity that watches over the phone system.
  *
  * The administrator enables him on /ai-voip-engineer. From then on his
- * avatar sits top-right in every screen (logo top-left, Greg top-right),
+ * avatar sits top-right in every screen (logo top-left, Aster top-right),
  * carries the token counter, shows his notices in a scrolling panel, and
  * answers questions in /chat.
  *
@@ -17,9 +17,9 @@
  * for. "ling" is OpenRouter's free Ling model (strict daily request
  * limits, shown next to the selector). "bigpickle" is the free model that
  * ships with the opencode CLI — no key and no account, and the default as
- * soon as Greg is enabled.
+ * soon as Aster is enabled.
  *
- * Everything Greg does is tracked: settings and notices write the audit
+ * Everything Aster does is tracked: settings and notices write the audit
  * log, and PBX changes must go through AssistantPlanService, whose
  * pbx_ai_changes rows the Dialplan editor already rolls back one click.
  */
@@ -47,8 +47,8 @@ require_once __DIR__ . '/../audit_log.php';
 
 class GregService
 {
-    public const DEFAULT_NAME = 'Greg';
-    public const DEFAULT_RELIEF = 'Mahir Gul';
+    public const DEFAULT_NAME = 'Aster';
+    public const DEFAULT_RELIEF = 'Sage';
     public const SOURCES = ['bigpickle', 'system', 'ling'];
     public const QUIET_DEFAULT = '22:00-07:00';
     public const RELIEF_DEFAULT = '22:00-07:00';
@@ -58,7 +58,7 @@ class GregService
 
     // ------------------------------------------------------------- settings
 
-    /** Greg's stored configuration with defaults; disabled until enabled. */
+    /** Aster's stored configuration with defaults; disabled until enabled. */
     public static function settings(): array
     {
         $stored = trim((string) getSystemSetting('greg.name', ''));
@@ -175,7 +175,7 @@ class GregService
         writeAuditLog('greg', 'settings', 'greg',
             $name . ' settings saved (' . ($values['greg.enabled'] === '1' ? 'active' : 'disabled') . ')',
             'update', $_SESSION['user_id'] ?? null);
-        GregJournal::append('Greg settings saved', [
+        GregJournal::append('Aster settings saved', [
             'brain: ' . $source,
             'notifications: ' . ($values['greg.notice_email'] === '1' ? 'e-mail for warn/critical' : 'in-app only'),
             'council: ' . ($values['greg.council'] === '1' ? 'the two engineers confer before answering' : 'answers go out unreviewed'),
@@ -204,7 +204,7 @@ class GregService
     /**
      * Who is on duty right now, and on which model source.
      *
-     * Greg by day, the relief engineer during the relief window — whoever it is, the
+     * Aster by day, the relief engineer during the relief window — whoever it is, the
      * name, the source and the persona change together, because two engineers
      * on the same provider are one perspective, and the point of a handoff is
      * the second one.
@@ -297,7 +297,7 @@ TXT;
      * One question from /chat. History lives in the session (12 messages);
      * the whole conversation is handed to AssistantModel::ask()'s layer
      * chain — local runtime first, cloud second — exactly like the
-     * Dialplan editor's "Ask", so Greg runs on whatever LLM the system is
+     * Dialplan editor's "Ask", so Aster runs on whatever LLM the system is
      * set up for.
      *
      * @return array{success: bool, message?: string, error?: string}
@@ -350,7 +350,7 @@ TXT;
         $hist = array_slice($hist, -self::CHAT_HISTORY_MAX);
 
         // A health check in progress owns the conversation: every message is
-        // an answer to the question Greg just asked, and the state machine —
+        // an answer to the question Aster just asked, and the state machine —
         // not the model — decides what happens next.
         $healthReply = GregHealthService::handle($q);
         if ($healthReply !== null) {
@@ -369,7 +369,7 @@ TXT;
             return ['success' => true, 'message' => $onboardingReply, '_model_source' => 'rules'];
         }
 
-        // Greg's workshop: when the question is plainly "add a tool" (or
+        // Aster's workshop: when the question is plainly "add a tool" (or
         // "research this"), opencode drafts the plan and it is stored for
         // review instead of being answered from memory. Nothing is installed.
         $workshop = self::workshopIntent($q);
@@ -501,7 +501,7 @@ TXT;
     }
 
     /**
-     * Does this question ask Greg to reach for opencode? Deliberately narrow:
+     * Does this question ask Aster to reach for opencode? Deliberately narrow:
      * an explicit "research:" prefix, an explicit "ask opencode", or an
      * add/install/propose + tool/plugin/MCP sentence. Ordinary questions keep
      * going to the model exactly as before.
@@ -541,7 +541,7 @@ TXT;
     }
 
     /**
-     * Everything Greg reads before he answers: who he is, what he remembers,
+     * Everything Aster reads before he answers: who he is, what he remembers,
      * the onboarding brief, and the conversation so far.
      *
      * Public so the assembly can be checked without a model: a test asserts
@@ -554,7 +554,7 @@ TXT;
     {
         $duty = self::onDuty();
         $prompt = self::persona($duty) . "\n\n";
-        // Greg's own memory: AGENTS.md and the latest captain's-log entries.
+        // Aster's own memory: AGENTS.md and the latest captain's-log entries.
         // Empty on a fresh install, so the prompt is unchanged until he learns
         // something or an administrator writes it down.
         $journal = GregJournal::context();
@@ -562,7 +562,7 @@ TXT;
             $prompt .= $journal . "\n\n";
         }
         // The handover document an administrator wrote: one markdown file about
-        // the business. Missing, Greg asks for it once — on the first answer of
+        // the business. Missing, Aster asks for it once — on the first answer of
         // a conversation, never again — and then works without it.
         $firstAnswer = !in_array('assistant', array_column($hist, 'role'), true);
         $brief = GregBrief::context($firstAnswer);
@@ -591,13 +591,13 @@ TXT;
         if ($research !== '') {
             $prompt .= $research . "\n\n";
         }
-        // What Greg can actually see: which collectors, test data and local
+        // What Aster can actually see: which collectors, test data and local
         // RTCP exist. It also states the limits — a configured HOMER is not a
         // queried HOMER — so a missing source becomes a named next step, not
         // an invented ladder.
         $prompt .= GregObservabilityService::promptContext() . "\n\n";
         // Echo: this server's own counts plus Sipfront's runs, when the
-        // administrator enabled it. Empty string when Echo is off, so Greg
+        // administrator enabled it. Empty string when Echo is off, so Aster
         // behaves exactly as before.
         $echo = EchoService::promptContext();
         if ($echo !== '') {
@@ -750,14 +750,14 @@ TXT;
         }
     }
 
-    /** The configured display name (renamed on the Greg settings page). */
+    /** The configured display name (renamed on the Aster settings page). */
     public static function displayName(): string
     {
         return self::settings()['name'] ?: t('greg.default_name');
     }
 
     /**
-     * Greg is Greg. "greg", "Greg" and "GREG" are the same entity, and the
+     * Aster is Aster. "greg", "Aster" and "GREG" are the same entity, and the
      * interface always writes him with a capital G — how someone typed his
      * name in a settings row does not change who he is. A real rename (anything
      * that is not his name at all) is left exactly as the administrator typed

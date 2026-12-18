@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Greg's proposals: what opencode suggests (a tool to add, a research plan)
+ * Aster's proposals: what opencode suggests (a tool to add, a research plan)
  * before an administrator decides. Nothing here is installed automatically —
  * the row is the review queue, status is the decision, and the audit log
  * carries both events.

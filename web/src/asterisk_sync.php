@@ -260,7 +260,7 @@ function applyPendingSync($user_id = null) {
  * audit trail as applyPendingSync(), without touching any other domain.
  *
  * Needed by a change that must take effect now and cannot wait for a human to
- * press Apply — Greg's automatic trunk demotion is the first one. Calling the
+ * press Apply — Aster's automatic trunk demotion is the first one. Calling the
  * syncXxx() function directly would skip the pending-sync bookkeeping (and the
  * smoke convention that forbids it in the service layer); applying every
  * domain would push another administrator's queued edits as a side effect.

@@ -2,7 +2,7 @@
 /**
  * Call quality from RTCP — the reports `res_hep_rtcp` already sends.
  *
- * This is the background half: Greg's evidence trail, his prompt block and the one
+ * This is the background half: Aster's evidence trail, his prompt block and the one
  * automatic change (a lossy trunk moves back in an outbound route). The page and
  * the health alarm are built on `CallQualityService`, which reads the same RTCP
  * rows and keeps one row per call leg in `pbx_call_quality_legs`. The two are
@@ -279,7 +279,7 @@ final class CallQualityEvidenceService
     }
 
     /**
-     * The block Greg reads. Empty when quality cannot be sensed locally.
+     * The block Aster reads. Empty when quality cannot be sensed locally.
      */
     public static function promptContext(): string
     {
@@ -316,7 +316,7 @@ final class CallQualityEvidenceService
             . 'name what to check and ask a human. If both trunks lose packets, or loss continues after a '
             . 'failover, say the carrier needs a human.';
         // The evidence trail: every incident keeps its own RTCP samples and the
-        // action taken. Greg must cite it, the way an engineer writes a ticket.
+        // action taken. Aster must cite it, the way an engineer writes a ticket.
         $evidence = self::recentEvidence(24, 5);
         if ($evidence) {
             $lines[] = '- Stored quality evidence (last 24 h) — cite the id and this trail when you summarize:';
@@ -569,7 +569,7 @@ final class CallQualityEvidenceService
         );
     }
 
-    /** A day's incidents, with their evidence ids, for Greg and the CLI. */
+    /** A day's incidents, with their evidence ids, for Aster and the CLI. */
     public static function report(int $hours = 24, int $limit = 20): string
     {
         $rows = self::recentEvidence($hours, $limit);
@@ -610,7 +610,7 @@ final class CallQualityEvidenceService
 
     /**
      * The quality cron: notice what is degraded and make the one safe change.
-     * Run every five minutes; silent when the feature is off or Greg is off.
+     * Run every five minutes; silent when the feature is off or Aster is off.
      *
      * @return array<string, mixed>
      */

@@ -1,10 +1,10 @@
 <?php
 /**
- * Greg's onboarding: the first week of a new employee, in six questions.
+ * Aster's onboarding: the first week of a new employee, in six questions.
  *
  * A handover document is what a good administrator can hand over on day one.
  * Not every administrator has one written down — but almost everyone can
- * answer "what do you do, who calls, what must not break" out loud. So Greg
+ * answer "what do you do, who calls, what must not break" out loud. So Aster
  * does what a new engineer does: he asks, one question at a time, and writes
  * the answers into the same markdown brief he would otherwise be given.
  *
@@ -122,7 +122,7 @@ final class GregOnboardingService
     // ------------------------------------------------------------- the flow
 
     /**
-     * One chat message. Returns Greg's reply when the onboarding handled it,
+     * One chat message. Returns Aster's reply when the onboarding handled it,
      * null when the message is an ordinary question.
      */
     public static function handle(string $q): ?string
@@ -326,7 +326,7 @@ final class GregOnboardingService
             GregBrief::mergeSection(self::SECTION, t('ai_voip_engineer.onb_section'), self::block($answers));
             return true;
         } catch (\Throwable $e) {
-            error_log('aipbx: Greg could not write the onboarding brief: ' . $e->getMessage());
+            error_log('aipbx: Aster could not write the onboarding brief: ' . $e->getMessage());
             return false;
         }
     }

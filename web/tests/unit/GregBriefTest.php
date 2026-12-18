@@ -6,7 +6,7 @@ require_once __DIR__ . '/../bootstrap.php';
 require_once __DIR__ . '/../../src/services/GregBrief.php';
 
 /**
- * The onboarding brief: one markdown file Greg asks for, once.
+ * The onboarding brief: one markdown file Aster asks for, once.
  *
  * These tests use the temporary AIPBX_GREG_DIR from the bootstrap, so nothing
  * is written next to the live installation's notes.

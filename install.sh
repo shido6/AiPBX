@@ -837,7 +837,7 @@ cat > /etc/cron.d/aipbx << 'CRON'
 # are in one script so the second can never run without the first.
 */5 * * * * www-data /usr/local/sbin/aipbx-phone-discovery >/dev/null 2>&1
 
-# Greg (AI -> AI VoIP Engineer): health results become his notices. Silent when disabled.
+# Aster (AI -> AI VoIP Engineer): health results become his notices. Silent when disabled.
 7 * * * * root /usr/local/bin/greg_watch.php >/dev/null 2>&1
 
 # Call quality (RTCP): sustained packet loss becomes a notice, and a lossy trunk
@@ -870,19 +870,19 @@ if ! find /var/lib/asterisk/moh -maxdepth 1 \( -type f -o -type l \) | grep -q .
     done
 fi
 mkdir -p /var/lib/aipbx/chat_files /var/lib/aipbx/tts
-# Greg's opencode workspace: throwaway folders, one per proposal. Owned by
+# Aster's opencode workspace: throwaway folders, one per proposal. Owned by
 # www-data so the portal can create them; opencode itself is installed by the
 # operator (AI → Echo shows "opencode not installed" until it is).
 install -d -o www-data -g www-data -m 0750 /var/lib/aipbx/opencode
-# Greg's memory: AGENTS.md plus one captain's-log file per day. Outside the
-# git checkout on purpose — an update must never overwrite what Greg learned,
+# Aster's memory: AGENTS.md plus one captain's-log file per day. Outside the
+# git checkout on purpose — an update must never overwrite what Aster learned,
 # and an operator can read or edit these with cat and vi.
 install -d -o www-data -g www-data -m 0750 /var/lib/aipbx/greg /var/lib/aipbx/greg/captains-logs
 if [[ ! -e /var/lib/aipbx/greg/AGENTS.md ]]; then
     cat > /var/lib/aipbx/greg/AGENTS.md <<'GREGNOTES'
-# Greg — notes about this installation
+# Aster — notes about this installation
 
-Greg reads this file, and the latest entries from
+Aster reads this file, and the latest entries from
 /var/lib/aipbx/greg/captains-logs/YYYY-MM-DD.md, before answering. AiPBX's
 database already records calls, settings and audit rows; this is for what no
 table knows — the network around the PBX, carrier quirks, why something was
@@ -894,7 +894,7 @@ decided. Write facts, not wishes. Never put passwords or API keys here.
   no API key and no account. Other sources are on AI → VoIP Engineer.
 - opencode is allowed to read and plan, never to write, run a shell or reach
   outside its throwaway workspace. Tool proposals wait for an administrator
-  on AI → Echo → Greg's workshop; approving one installs nothing.
+  on AI → Echo → Aster's workshop; approving one installs nothing.
 - The HEP capture target lives on AI → Echo; /etc/asterisk/hep.conf is the
   generated truth. HEP is plain UDP with a shared password, not encryption.
 GREGNOTES
@@ -2039,7 +2039,7 @@ if ! id -u aipbx-ai >/dev/null 2>&1; then
 fi
 install -d -o aipbx-ai -g aipbx-ai -m 0755 /var/lib/aipbx-ai
 install -d -o root -g root -m 0755 "$AI_BASE"
-# Greg's free brain: the opencode CLI carries Big Pickle, with no API key and
+# Aster's free brain: the opencode CLI carries Big Pickle, with no API key and
 # no account. Downloaded once, only when absent; the portal stays honest about
 # it either way (AI → Echo shows "opencode not installed" if this failed).
 if ! command -v opencode >/dev/null 2>&1; then
@@ -2055,13 +2055,13 @@ if ! command -v opencode >/dev/null 2>&1; then
                 "https://github.com/anomalyco/opencode/releases/latest/download/opencode-linux-${OC_ARCH}.tar.gz" \
             && tar -xzf "$OC_TMP/opencode.tar.gz" -C "$OC_TMP" \
             && install -m 0755 "$OC_TMP/opencode" /usr/local/bin/opencode; then
-            info "opencode installed — Greg's Big Pickle model needs no key."
+            info "opencode installed — Aster's Big Pickle model needs no key."
         else
-            warn "Could not download opencode. Greg will say it is not installed; re-run the installer to retry."
+            warn "Could not download opencode. Aster will say it is not installed; re-run the installer to retry."
         fi
         rm -rf "$OC_TMP"
     else
-        warn "opencode was not installed (no curl, or unsupported CPU). Greg will say so until it is."
+        warn "opencode was not installed (no curl, or unsupported CPU). Aster will say so until it is."
     fi
 fi
 # Code: replaced on every install/upgrade (root-owned; the service only reads it).

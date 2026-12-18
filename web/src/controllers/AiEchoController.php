@@ -8,7 +8,7 @@ require_once __DIR__ . '/../services/ai/OpencodeTrafficService.php';
 /**
  * /ai-echo — AI → Echo (admin only): the SIP correlation tool, its own section.
  *
- * Echo is what Greg reads when a call goes wrong: this server's own counts
+ * Echo is what Aster reads when a call goes wrong: this server's own counts
  * plus Sipfront's test runs, correlated by time and session. The page holds
  * the switch, the Sipfront keys (secret stored encrypted, never shown back),
  * an optional test that can be started on demand, and the last runs.

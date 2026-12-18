@@ -161,8 +161,8 @@ class EchoReporter
     }
 
     /**
-     * Deterministic facts for Greg's prompt: the numbers, no model, no prose.
-     * A failure is skipped rather than thrown — Greg must still answer when
+     * Deterministic facts for Aster's prompt: the numbers, no model, no prose.
+     * A failure is skipped rather than thrown — Aster must still answer when
      * one table is missing or the capture is switched off.
      *
      * @return array<string,string> calls_today, minutes_today, sip_errors_24h

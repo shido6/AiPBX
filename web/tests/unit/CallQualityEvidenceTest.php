@@ -8,7 +8,7 @@ require_once __DIR__ . '/../../src/services/CallQualityEvidenceService.php';
 /**
  * Call quality is RTCP counters, not audio. These tests pin the arithmetic
  * (8-bit fraction lost), the "two bad reports, not one spike" rule, and the
- * honesty of Greg's prompt: he must never claim to have listened.
+ * honesty of Aster's prompt: he must never claim to have listened.
  */
 final class CallQualityEvidenceTest extends TestCase
 {

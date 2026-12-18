@@ -1,8 +1,8 @@
 <?php
 /**
- * Observability coverage — how much of the call path Greg can actually see.
+ * Observability coverage — how much of the call path Aster can actually see.
  *
- * Greg's model does not get better when a collector is installed; the evidence
+ * Aster's model does not get better when a collector is installed; the evidence
  * he can read does. This service turns that into one number the administrator
  * can act on and one context block the model reads before it answers:
  *
@@ -20,7 +20,7 @@
  * unreachable collector earns little; a missing one earns nothing.
  *
  * The score is not a grade of the model. It says how much of the answer can be
- * evidence instead of theory — and the prompt block tells Greg which source to
+ * evidence instead of theory — and the prompt block tells Aster which source to
  * cite, which one he cannot query, and when to ask for a Call-ID rather than
  * invent a ladder.
  */
@@ -151,7 +151,7 @@ final class GregObservabilityService
     }
 
     /**
-     * The block Greg reads. Always non-empty: saying "I have no capture" is a
+     * The block Aster reads. Always non-empty: saying "I have no capture" is a
      * better answer than inventing a SIP ladder, and the model needs the rule
      * even when every collector is missing.
      */

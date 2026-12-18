@@ -1,14 +1,14 @@
 <?php
 /**
- * Greg's own memory: AGENTS.md plus a captain's log, on disk.
+ * Aster's own memory: AGENTS.md plus a captain's log, on disk.
  *
  * AiPBX already records what it can see (CDRs, settings, audit rows). This is
  * the part no schema knows: "we put HOMER behind the VPN", "the carrier's
- * SBC drops OPTIONS at 30 s", "the workshop is read-only on purpose". Greg
+ * SBC drops OPTIONS at 30 s", "the workshop is read-only on purpose". Aster
  * reads these notes before every answer, the same way he reads Echo's counts.
  *
  * Deliberately plain files under /var/lib/aipbx/greg, owned by the web user,
- * not in the git checkout: an update must never overwrite what Greg learned,
+ * not in the git checkout: an update must never overwrite what Aster learned,
  * and an operator can read or edit them with cat and vi. Writes are atomic
  * (tmp + rename). Nothing here accepts a path from the browser.
  */
@@ -105,9 +105,9 @@ class GregJournal
             . $entry;
         if (@file_put_contents($path, $body, FILE_APPEND | LOCK_EX) === false) {
             // Never break the action being logged, but never lose the memory
-            // silently either: a root-owned log file once stopped Greg's journal
+            // silently either: a root-owned log file once stopped Aster's journal
             // without a trace.
-            error_log('aipbx: Greg captain\'s log is not writable: ' . $path);
+            error_log('aipbx: Aster captain\'s log is not writable: ' . $path);
             return;
         }
         @chmod($path, 0640);
@@ -134,7 +134,7 @@ class GregJournal
 
     /**
      * Record a handoff where both engineers will see it: AGENTS.md, the file
-     * Greg reads before anything else. Bounded to the last ten notes, and the
+     * Aster reads before anything else. Bounded to the last ten notes, and the
      * administrator's own words are never dropped to make room — if the file
      * is full, this returns false and the captain's log still has the entry.
      */
@@ -205,7 +205,7 @@ class GregJournal
     }
 
     /**
-     * The block Greg reads before answering. Empty until he has notes, so his
+     * The block Aster reads before answering. Empty until he has notes, so his
      * prompt is unchanged on a fresh install.
      */
     public static function context(): string

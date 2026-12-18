@@ -2,7 +2,7 @@
 /**
  * The two engineers confer before either of them speaks to a human.
  *
- * Greg and the relief engineer are two people on the same phones, not two
+ * Aster and the relief engineer are two people on the same phones, not two
  * answers racing each other. When an administrator asks a question, the one on
  * duty drafts the answer and the other reads it first — the same way a night
  * engineer leaves a note and the day engineer checks it before touching

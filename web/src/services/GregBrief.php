@@ -1,10 +1,10 @@
 <?php
 /**
- * The onboarding brief: one markdown file Greg asks for.
+ * The onboarding brief: one markdown file Aster asks for.
  *
  * A real VoIP engineer starting on a new system gets a handover document —
  * what the business does, who calls, which numbers matter, which carrier is
- * which, who to wake at 3 a.m. Greg gets the same thing, deliberately as ONE
+ * which, who to wake at 3 a.m. Aster gets the same thing, deliberately as ONE
  * file in plain markdown, because that is the shape an administrator can
  * actually produce from what they already have.
  *
@@ -24,7 +24,7 @@ final class GregBrief
     /** A generous brief is a few dozen pages; beyond that something is wrong. */
     public const MAX_CHARS = 120000;
 
-    /** What Greg reads on every answer — the rest stays on disk, searchable. */
+    /** What Aster reads on every answer — the rest stays on disk, searchable. */
     public const PROMPT_CHARS = 14000;
 
     public const FILENAME = 'greg-onboarding-brief.md';
@@ -62,7 +62,7 @@ final class GregBrief
     /**
      * A marked section of the brief, without its markers ('' when absent).
      *
-     * Used by the onboarding conversation: what Greg learned in chat is
+     * Used by the onboarding conversation: what Aster learned in chat is
      * written into the same file, inside markers, so it can be found again,
      * replaced without duplicating, and edited by hand like everything else.
      */
@@ -183,7 +183,7 @@ final class GregBrief
     /**
      * What goes into the prompt, before every answer.
      *
-     * $firstAnswer: true only on the first reply of a conversation — Greg asks
+     * $firstAnswer: true only on the first reply of a conversation — Aster asks
      * for the document once, in his own words, and then gets on with the work.
      * A nagging assistant is worse than an uninformed one.
      */
@@ -209,7 +209,7 @@ final class GregBrief
     }
 
     /**
-     * The template Greg hands over: the questions a new engineer would ask,
+     * The template Aster hands over: the questions a new engineer would ask,
      * in the order they are usually answerable.
      */
     public static function template(): string
@@ -222,7 +222,7 @@ new engineer on their first morning: what we do, what breaks, who to call.
 Skip anything you do not know — an honest gap is more useful than a guess.
 
 Do not put passwords, API keys, card numbers or SIP secrets in this file.
-Greg does not need them and this document is meant to be shared.
+Aster does not need them and this document is meant to be shared.
 
 ## 1. The business
 

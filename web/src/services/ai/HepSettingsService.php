@@ -17,7 +17,7 @@
  *                  so the built-in daemon receives the stream and forwards an
  *                  unchanged copy to each collector (see forwardPath()). Both
  *                  collectors keep their own UI and retention; the local rows
- *                  keep Greg's numbers working. Each collector processes the
+ *                  keep Aster's numbers working. Each collector processes the
  *                  full stream, so their combined load is roughly double one.
  *   external     — a HOMER, VoIPmonitor or other HEP collector elsewhere. HEP
  *                  over plain UDP is NOT encrypted and capture_password is a
@@ -312,7 +312,7 @@ class HepSettingsService
         return ['message' => t('ai_echo.hep_saved')];
     }
 
-    /** One line for the audit log, the page and Greg. */
+    /** One line for the audit log, the page and Aster. */
     public static function describe(array $s): string
     {
         if (empty($s['enabled'])) {
@@ -811,7 +811,7 @@ class HepSettingsService
         return is_string($line) && preg_match('#^HTTP/\d(?:\.\d)?\s+(\d{3})#', $line, $m) ? (int) $m[1] : null;
     }
 
-    /** The last stored result of the collector health check, for Echo and Greg. */
+    /** The last stored result of the collector health check, for Echo and Aster. */
     public static function lastHealth(): ?array
     {
         try {

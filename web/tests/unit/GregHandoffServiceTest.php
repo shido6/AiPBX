@@ -7,7 +7,7 @@ require_once __DIR__ . '/../../src/services/GregService.php';
 require_once __DIR__ . '/../../src/services/GregHandoffService.php';
 
 /**
- * The relief engineer: who has the phones when Greg sleeps, and what is
+ * The relief engineer: who has the phones when Aster sleeps, and what is
  * written down when the shift changes.
  *
  * These tests pin the contract: the clock decides, a manual handoff lasts only
@@ -26,9 +26,9 @@ final class GregHandoffServiceTest extends TestCase
         $this->session = $_SESSION ?? [];
         $_SESSION = ['user_id' => 1, 'username' => 'tester', 'user_role' => 'admin'];
         $this->settings([
-            'enabled' => '1', 'name' => 'Greg', 'model_source' => 'bigpickle',
+            'enabled' => '1', 'name' => 'Aster', 'model_source' => 'bigpickle',
             'quiet_hours' => '22:00-07:00', 'relief_hours' => '22:00-07:00',
-            'relief_enabled' => '1', 'relief_name' => 'Mahir Gul', 'relief_model_source' => 'system',
+            'relief_enabled' => '1', 'relief_name' => 'Sage', 'relief_model_source' => 'system',
         ]);
         GregHandoffService::clear();
         @unlink(GregJournal::agentsPath());
@@ -76,13 +76,13 @@ final class GregHandoffServiceTest extends TestCase
         // "Daytime" must be said, not assumed: setUp's 22:00-07:00 default is
         // the relief window at night, so the suite used to fail after 22:00.
         $this->settings(['relief_hours' => $this->quietLater()]);
-        $this->assertSame('greg', GregHandoffService::scheduled(), 'daytime is Greg');
+        $this->assertSame('greg', GregHandoffService::scheduled(), 'daytime is Aster');
         $this->settings(['relief_hours' => $this->quietNow()]);
         $this->assertSame('relief', GregHandoffService::scheduled(), 'relief hours are the relief engineer');
         $this->settings(['relief_enabled' => '0']);
-        $this->assertSame('greg', GregHandoffService::scheduled(), 'no relief engineer means Greg covers everything');
+        $this->assertSame('greg', GregHandoffService::scheduled(), 'no relief engineer means Aster covers everything');
         $this->settings(['relief_enabled' => '1', 'enabled' => '0']);
-        $this->assertSame('greg', GregHandoffService::scheduled(), 'nobody is on duty while Greg is switched off');
+        $this->assertSame('greg', GregHandoffService::scheduled(), 'nobody is on duty while Aster is switched off');
     }
 
     public function testQuietHoursDoNotMoveTheReliefEngineer(): void
@@ -104,7 +104,7 @@ final class GregHandoffServiceTest extends TestCase
 
     public function testTheHandoffIsWrittenIntoAgentsAndTheCaptainsLog(): void
     {
-        // Daytime baseline: Greg has the phones.
+        // Daytime baseline: Aster has the phones.
         $this->settings(['relief_hours' => $this->quietLater()]);
         $this->assertNull(GregHandoffService::ensure(), 'the first observation is silent');
 
@@ -112,18 +112,18 @@ final class GregHandoffServiceTest extends TestCase
         $this->settings(['relief_hours' => $this->quietNow()]);
         $change = GregHandoffService::ensure();
         $this->assertNotNull($change);
-        $this->assertSame('Greg', $change['from']);
-        $this->assertSame('Mahir Gul', $change['to']);
+        $this->assertSame('Aster', $change['from']);
+        $this->assertSame('Sage', $change['to']);
         $this->assertStringContainsString('relief hours', $change['reason']);
 
         $agents = GregJournal::agents();
         $this->assertStringContainsString('## Handoffs', $agents);
-        $this->assertStringContainsString('Greg → Mahir Gul', $agents);
+        $this->assertStringContainsString('Aster → Sage', $agents);
         $this->assertStringContainsString('relief hours', $agents);
         $this->assertSame(1, count(GregJournal::handoffs()));
 
         $log = GregJournal::recentText(40);
-        $this->assertStringContainsString('Handoff: Greg → Mahir Gul', $log);
+        $this->assertStringContainsString('Handoff: Aster → Sage', $log);
 
         $rows = (int) $this->db->query(
             "SELECT COUNT(*) FROM sys_audit_log WHERE entity_type = 'handoff'"
@@ -148,19 +148,19 @@ final class GregHandoffServiceTest extends TestCase
     public function testTheMorningHandsThePhonesBack(): void
     {
         $this->settings(['relief_hours' => $this->quietLater()]);
-        GregHandoffService::ensure();   // daytime baseline: Greg on duty
+        GregHandoffService::ensure();   // daytime baseline: Aster on duty
         $this->settings(['relief_hours' => $this->quietNow()]);
         GregHandoffService::ensure();   // night
         $this->settings(['relief_hours' => $this->quietLater()]);
 
         $change = GregHandoffService::ensure();   // morning
         $this->assertNotNull($change);
-        $this->assertSame('Mahir Gul', $change['from']);
-        $this->assertSame('Greg', $change['to']);
+        $this->assertSame('Sage', $change['from']);
+        $this->assertSame('Aster', $change['to']);
 
         $notes = GregJournal::handoffs();
         $this->assertCount(2, $notes);
-        $this->assertStringContainsString('Mahir Gul → Greg', implode("\n", $notes));
+        $this->assertStringContainsString('Sage → Aster', implode("\n", $notes));
     }
 
     public function testTheAdministratorsOwnWordsInAgentsSurviveTheHandoffs(): void
@@ -188,7 +188,7 @@ final class GregHandoffServiceTest extends TestCase
         $this->assertSame('relief', GregHandoffService::onDuty());
         $notes = GregJournal::handoffs();
         $this->assertCount(1, $notes, 'a manual handoff is a handoff and is written down');
-        $this->assertStringContainsString('Greg → Mahir Gul (manual handoff)', implode("\n", $notes));
+        $this->assertStringContainsString('Aster → Sage (manual handoff)', implode("\n", $notes));
         $state = GregHandoffService::state();
         $this->assertSame('relief', $state['manual']);
         $this->assertGreaterThan(time(), $state['manual_until'],

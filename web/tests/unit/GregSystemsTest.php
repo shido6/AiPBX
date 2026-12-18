@@ -6,7 +6,7 @@ require_once __DIR__ . '/../bootstrap.php';
 require_once __DIR__ . '/../../src/services/GregSystems.php';
 
 /**
- * The systems map: the second document Greg reads, about what the PBX is
+ * The systems map: the second document Aster reads, about what the PBX is
  * attached to and what it should watch.
  *
  * Same rules as the business brief — one markdown file, outside git, refused
@@ -41,7 +41,7 @@ final class GregSystemsTest extends TestCase
             'What this PBX is for',
             'Carriers and trunks',
             'Connected systems',
-            'What Greg should watch',
+            'What Aster should watch',
             'Access and ownership',
             'Constraints and history',
             'Do not put passwords',

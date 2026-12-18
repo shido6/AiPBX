@@ -20,7 +20,7 @@ final class GregTurnServiceTest extends TestCase
         $_SESSION = ['user_id' => 1, 'username' => 'tester', 'user_role' => 'admin'];
         $this->db->exec('DELETE FROM pbx_greg_turns');
         $this->db->exec("DELETE FROM sys_audit_log WHERE domain = 'greg' AND entity_type = 'turn'");
-        $this->duty = ['key' => 'greg', 'name' => 'Greg', 'source' => 'bigpickle'];
+        $this->duty = ['key' => 'greg', 'name' => 'Aster', 'source' => 'bigpickle'];
     }
 
     protected function tearDown(): void
@@ -36,7 +36,7 @@ final class GregTurnServiceTest extends TestCase
 
         $row = $this->db->query("SELECT * FROM pbx_greg_turns WHERE turn_id = " . $this->db->quote($turn))->fetch(PDO::FETCH_ASSOC);
         $this->assertSame('processing', $row['status']);
-        $this->assertSame('Greg', $row['engineer_name']);
+        $this->assertSame('Aster', $row['engineer_name']);
         $this->assertSame('bigpickle', $row['model_source']);
 
         GregTurnService::finish($turn, ['success' => true, 'message' => 'The trunk is up.'], $this->duty, 'bigpickle');
@@ -50,7 +50,7 @@ final class GregTurnServiceTest extends TestCase
             "SELECT * FROM sys_audit_log WHERE domain = 'greg' AND entity_type = 'turn' AND entity_id = " . $this->db->quote($turn)
         )->fetch(PDO::FETCH_ASSOC);
         $this->assertIsArray($audit);
-        $this->assertStringContainsString('Greg', $audit['entity_label']);
+        $this->assertStringContainsString('Aster', $audit['entity_label']);
         $this->assertStringContainsString('bigpickle', $audit['entity_label']);
     }
 
@@ -83,14 +83,14 @@ final class GregTurnServiceTest extends TestCase
         GregTurnService::finish($turn, [
             'success' => true,
             'message' => 'The queue timeout is too short.',
-            'council' => ['reviewed' => true, 'agreed' => true, 'reconciled' => false, 'with' => 'Mahir Gul'],
+            'council' => ['reviewed' => true, 'agreed' => true, 'reconciled' => false, 'with' => 'Sage'],
             '_reviewer_source' => 'system',
         ], $this->duty, 'bigpickle');
 
         $row = $this->db->query("SELECT * FROM pbx_greg_turns WHERE turn_id = " . $this->db->quote($turn))->fetch(PDO::FETCH_ASSOC);
-        $this->assertSame('Greg', $row['engineer_name']);
+        $this->assertSame('Aster', $row['engineer_name']);
         $this->assertSame('bigpickle', $row['model_source']);
-        $this->assertSame('Mahir Gul', $row['reviewer_name']);
+        $this->assertSame('Sage', $row['reviewer_name']);
         $this->assertSame('system', $row['reviewer_source']);
         $this->assertSame(1, (int) $row['council_reviewed']);
         $this->assertSame(1, (int) $row['council_agreed']);

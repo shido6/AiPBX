@@ -1,10 +1,10 @@
 <?php
 /**
- * Anam.ai — an optional face and voice for Greg.
+ * Anam.ai — an optional face and voice for Aster.
  *
- * Greg answers in text; with an Anam persona he also speaks, in a browser video
+ * Aster answers in text; with an Anam persona he also speaks, in a browser video
  * stream (WebRTC) driven by Anam's cloud. Nothing about the PBX changes: the
- * chat is still the source of truth, Greg's answer is what is spoken, and the
+ * chat is still the source of truth, Aster's answer is what is spoken, and the
  * avatar is a face on top of it.
  *
  * Three rules shape the code:
@@ -160,7 +160,7 @@ final class AnamService
             . ($persona !== '' ? ' (persona …' . substr($persona, -6) . ')' : '')
             . ', ' . $limit . 's sessions',
             'update', $_SESSION['user_id'] ?? null);
-        GregJournal::append('Greg avatar ' . ($wanted ? 'enabled' : 'updated'), [
+        GregJournal::append('Aster avatar ' . ($wanted ? 'enabled' : 'updated'), [
             'anam persona: ' . ($persona !== '' ? 'set' : 'not set'),
             'api key: ' . (self::apiKey() !== '' ? 'set' : 'not set'),
             'session limit: ' . $limit . 's',
@@ -298,7 +298,7 @@ final class AnamService
     }
 
     /**
-     * Send Greg into a meeting (Google Meet, Zoom, Teams), now or later.
+     * Send Aster into a meeting (Google Meet, Zoom, Teams), now or later.
      * @return array{ok:bool, id:string, error:string}
      */
     public static function inviteToMeeting(string $url, string $joinAt = '', bool $groupCall = true): array
@@ -351,7 +351,7 @@ final class AnamService
         writeAuditLog('greg', 'meeting', $host,
             'Anam persona invited to a meeting on ' . $host . ($joinAt !== '' ? ' at ' . $joinAt : ' now'),
             'create', $_SESSION['user_id'] ?? null);
-        GregJournal::append('Greg joined a meeting', [
+        GregJournal::append('Aster joined a meeting', [
             'host: ' . $host,
             'when: ' . ($joinAt !== '' ? $joinAt : 'now'),
             'mode: ' . ($group ? 'group call — answers when addressed' : 'one-to-one'),

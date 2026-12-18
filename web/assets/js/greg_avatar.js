@@ -1,9 +1,9 @@
 /**
- * Greg's face and voice — the Anam.ai avatar in his chat.
+ * Aster's face and voice — the Anam.ai avatar in his chat.
  *
  * The page got a token, not a key: /api/anam.php mints a session token on the
  * server (the API key stays there), and this script only mounts the stream and
- * speaks Greg's answers. Vanilla JavaScript, no build step — an on-premise
+ * speaks Aster's answers. Vanilla JavaScript, no build step — an on-premise
  * portal should not need a bundler to show a face.
  *
  * Three things it never does:
@@ -11,7 +11,7 @@
  *     when someone clicks the button and ends when they stop it, the session
  *     limit is reached, or the page is left.
  *   - stay connected after that. Every exit path calls stopStreaming().
- *   - open the microphone. Greg speaks his answers; he does not listen, and
+ *   - open the microphone. Aster speaks his answers; he does not listen, and
  *     `disableInputAudio` means the browser is never asked for a microphone.
  */
 (function () {
@@ -26,7 +26,7 @@
     var csrf = root.dataset.csrf || window.CSRF_TOKEN || '';
     var listen = root.dataset.listen === '1';
     var api = (window.WEBROOT || '') + '/api/anam.php';
-    // Scoped to this widget on purpose: the top bar already has its own Greg
+    // Scoped to this widget on purpose: the top bar already has its own Aster
     // button (#greg-avatar-btn), and a shared id would hand the click to it.
     var stage = document.getElementById('greg-face-stage');
     var video = document.getElementById('greg-face-video');
@@ -102,7 +102,7 @@
                 return;
             }
             var limit = parseInt(r.limit, 10) || 180;
-            // Off by default: Greg is speaking, not listening. Without
+            // Off by default: Aster is speaking, not listening. Without
             // disableInputAudio the SDK asks for the microphone, and a refused
             // prompt would end the session. In listening mode the microphone
             // is the point, so it is allowed — and only then.
@@ -134,10 +134,10 @@
         });
     }
 
-    /** Speak one of Greg's answers. Safe to call when there is no face. */
+    /** Speak one of Aster's answers. Safe to call when there is no face. */
     window.gregAvatarSay = function (text) {
         // In listening mode the persona answers with its own model: speaking
-        // Greg's text on top of that would talk over it.
+        // Aster's text on top of that would talk over it.
         if (!client || listen || !text) return;
         var spoken = String(text)
             .replace(/```[\s\S]*?```/g, ' ')

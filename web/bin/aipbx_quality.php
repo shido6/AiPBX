@@ -4,13 +4,13 @@
  * Call quality cron — every five minutes.
  *
  * Reads the RTCP counters the capture daemon stored, turns sustained packet
- * loss into a Greg notice, and makes the one safe automatic change: a lossy
+ * loss into a Aster notice, and makes the one safe automatic change: a lossy
  * trunk moves to the end of an outbound route's chain, for new calls only.
  * It never touches a live call and never edits a phone.
  *
  * Silent unless something happened; `--verbose` prints the decision as JSON
  * (used by tests and by an administrator running it by hand). A missing
- * migration, a database hiccup or a disabled Greg all end with exit 0: this
+ * migration, a database hiccup or a disabled Aster all end with exit 0: this
  * job must not page anyone because it could not look.
  *
  *   aipbx_quality.php                 one pass (cron, every five minutes)

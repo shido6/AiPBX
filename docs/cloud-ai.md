@@ -71,7 +71,7 @@ card has a **Model** field; *Test* sends one tiny chat request, so a wrong model
 A free tier can run out of tokens, a key can be revoked and a provider can have an outage. Two
 different configured language-model providers are a continuity pair, not two keys for the same
 failure.
-The Assistant and Greg (with the System AI brain) try the configured providers in the order the
+The Assistant and Aster (with the System AI brain) try the configured providers in the order the
 page lists them: quota, timeout, bad key and provider 5xx move to the next account, and only the
 provider that answers is counted in *this month's use*. If every account fails, the error says so
 instead of exposing one provider's message as the whole story.
@@ -82,7 +82,7 @@ a local model or a second configured provider ready for those jobs.
 
 ### Several engineers, one account (temporal multiplexing)
 
-Each engineer has their own Greg conversation, so two people can work at the same time without
+Each engineer has their own Aster conversation, so two people can work at the same time without
 sharing a transcript or answering each other's questions. The limit is the provider's contract, not
 the portal: a free plan enforces both a rate limit and a concurrency limit, and a second
 simultaneous request can be refused even when tokens remain.

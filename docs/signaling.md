@@ -120,14 +120,14 @@ alarm. The probe sends no credentials and does not verify the certificate
 (a collector on the LAN often has a self-signed one): it proves that something
 answers, not who it is. Without a UI address only a TCP listener can be
 proven; because HEP is usually UDP, a closed port is reported as information
-rather than a false alarm. Echo shows the stored result, and Greg quotes it —
-he never claims to have queried the collector himself. Greg can also walk an
+rather than a false alarm. Echo shows the stored result, and Aster quotes it —
+he never claims to have queried the collector himself. Aster can also walk an
 administrator through installing HOMER or enabling VoIPmonitor's HEP listener,
 using the same commands the Echo page shows; he cannot run them or change the
 remote machine.
 
-The local rows are still written in `both` mode, so the Echo box and Greg's
-SIP error counts keep working whichever collectors are configured. Greg is
+The local rows are still written in `both` mode, so the Echo box and Aster's
+SIP error counts keep working whichever collectors are configured. Aster is
 told which collectors and UIs are in use and that he cannot query them; when
 a Call-ID needs a call flow he points the administrator at the right UI.
 
@@ -149,7 +149,7 @@ picker. It gives two verdicts: one local collector, and both. The thresholds
 are planning gates, not a benchmark — HOMER 7's guide sizes its ingest,
 database and web components at 8 vCPU/16 GB/100 GB, 4/16/1 TB and 2/8/40,
 while VoIPmonitor recommends 8–16 GB for a small full deployment. Validate the
-real message rate, retention and disk growth on the actual installation. Greg
+real message rate, retention and disk growth on the actual installation. Aster
 receives the same measured capacity in his prompt, so he does not recommend
 installing both locally when the host is below the floor.
 Sources: [HOMER 7 setup guide](https://github.com/sipcapture/homer/wiki/homer-seven-setup),

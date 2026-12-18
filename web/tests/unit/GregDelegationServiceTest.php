@@ -14,19 +14,19 @@ final class GregDelegationServiceTest extends TestCase
 {
     private static function duty(): array
     {
-        return ['key' => 'greg', 'name' => 'Greg', 'source' => 'bigpickle', 'relief' => false];
+        return ['key' => 'greg', 'name' => 'Aster', 'source' => 'bigpickle', 'relief' => false];
     }
 
     private static function other(): array
     {
-        return ['key' => 'relief', 'name' => 'Mahir Gul', 'source' => 'system', 'relief' => true];
+        return ['key' => 'relief', 'name' => 'Sage', 'source' => 'system', 'relief' => true];
     }
 
-    private static function planJson(string $otherOwner = 'Mahir Gul'): string
+    private static function planJson(string $otherOwner = 'Sage'): string
     {
         return '```json
 {"sections":[
- {"title":"Trunk registration","question":"Are the PJSIP trunks registered?","owner":"Greg","finding":"Both trunks registered at 09:12 UTC."},
+ {"title":"Trunk registration","question":"Are the PJSIP trunks registered?","owner":"Aster","finding":"Both trunks registered at 09:12 UTC."},
  {"title":"Outbound route","question":"Which route sends calls to the old carrier?","owner":"' . $otherOwner . '","finding":""}
 ]}
 ```';
@@ -52,7 +52,7 @@ final class GregDelegationServiceTest extends TestCase
         $this->assertTrue(GregDelegationService::canDelegate(self::duty(), self::other()));
         $this->assertFalse(GregDelegationService::canDelegate(self::duty(), self::duty()));
         $same = self::other();
-        $same['name'] = 'Greg';
+        $same['name'] = 'Aster';
         $this->assertFalse(GregDelegationService::canDelegate(self::duty(), $same));
         $noSource = self::other();
         $noSource['source'] = '';
@@ -64,26 +64,26 @@ final class GregDelegationServiceTest extends TestCase
         $sections = GregDelegationService::parsePlan(self::planJson(), self::duty(), self::other());
         $this->assertCount(2, $sections);
         $this->assertSame('duty', $sections[0]['owner']);
-        $this->assertSame('Greg', $sections[0]['owner_name']);
+        $this->assertSame('Aster', $sections[0]['owner_name']);
         $this->assertSame('other', $sections[1]['owner']);
-        $this->assertSame('Mahir Gul', $sections[1]['owner_name']);
+        $this->assertSame('Sage', $sections[1]['owner_name']);
         $this->assertSame('Both trunks registered at 09:12 UTC.', $sections[0]['finding']);
     }
 
     public function testPlanAcceptsTheOtherNameAsTheOwner(): void
     {
-        $sections = GregDelegationService::parsePlan(self::planJson('Mahir Gul'), self::duty(), self::other());
+        $sections = GregDelegationService::parsePlan(self::planJson('Sage'), self::duty(), self::other());
         $this->assertSame('other', $sections[1]['owner']);
     }
 
     public function testOneSectionOrAnAllDutyPlanIsRefused(): void
     {
-        $one = '{"sections":[{"title":"Only one","question":"Check it","owner":"Greg"}]}';
+        $one = '{"sections":[{"title":"Only one","question":"Check it","owner":"Aster"}]}';
         $this->assertSame([], GregDelegationService::parsePlan($one, self::duty(), self::other()));
 
         $allDuty = '{"sections":[
-            {"title":"A","question":"First part","owner":"Greg"},
-            {"title":"B","question":"Second part","owner":"Greg"}
+            {"title":"A","question":"First part","owner":"Aster"},
+            {"title":"B","question":"Second part","owner":"Aster"}
         ]}';
         $this->assertSame([], GregDelegationService::parsePlan($allDuty, self::duty(), self::other()));
     }

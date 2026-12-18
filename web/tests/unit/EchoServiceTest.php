@@ -8,7 +8,7 @@ require_once __DIR__ . '/../../src/services/ai/HepSettingsService.php';
 
 /**
  * Echo as its own AI section: the keys it stores (secret encrypted, never
- * shown back), the honest "not configured" state, and the context block Greg
+ * shown back), the honest "not configured" state, and the context block Aster
  * reads. No test here talks to Sipfront — the network path is exercised on the
  * live page with deliberately wrong keys, where a 401 is the proof.
  */
@@ -43,7 +43,7 @@ final class EchoServiceTest extends TestCase
         $this->assertFalse($s['secret_set']);
         $this->assertSame(0, $s['test_id']);
         $this->assertSame('', $s['public_key']);
-        $this->assertSame('', EchoService::promptContext(), 'off means Greg gets no Echo context');
+        $this->assertSame('', EchoService::promptContext(), 'off means Aster gets no Echo context');
     }
 
     public function testTheSecretIsStoredEncryptedAndNeverComesBack(): void
@@ -125,7 +125,7 @@ final class EchoServiceTest extends TestCase
             $ctx = EchoService::promptContext();
             $this->assertStringContainsString('Correlation assistance: VoIPmonitor', $ctx);
             $this->assertStringContainsString('http://voipmonitor.local:8080', $ctx);
-            $this->assertStringContainsString('cannot query it', $ctx, 'Greg must not pretend he looked');
+            $this->assertStringContainsString('cannot query it', $ctx, 'Aster must not pretend he looked');
         } finally {
             HepSettingsService::save(['hep_mode' => 'off']);
         }

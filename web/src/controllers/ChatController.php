@@ -61,7 +61,7 @@ class ChatController extends BaseController
             'page_title' => $page_title,
             'is_admin' => $isAdmin,
             // The same temperature as the settings card, so an administrator
-            // working in Greg's chat sees the handover gap where he is used.
+            // working in Aster's chat sees the handover gap where he is used.
             // Not computed for ordinary users: it is not their job to fix it.
             'greg_readiness' => $isAdmin ? GregReadinessService::report() : null,
             'delete_window' => ChatSettingsService::deleteWindowMinutes(),

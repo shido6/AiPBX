@@ -38,9 +38,9 @@ managers: yesterday's calls and faxes and the state of every check.
 Each check's **interval** can be changed on the page (off, 5 or 15 minutes, 1 or 6 hours, daily).
 A check that does not apply to the server (no trunks, FTP switched off) shows *Not used*.
 
-## Greg runs the checks with you
+## Aster runs the checks with you
 
-Type **health check** in the chat (or say *sağlık kontrolü*). Greg does the round of clicking for
+Type **health check** in the chat (or say *sağlık kontrolü*). Aster does the round of clicking for
 you:
 
 1. **Runs every check now**, as root, so the answer comes from this minute rather than from a
@@ -48,7 +48,7 @@ you:
 2. **Fixes what is safe to fix himself** — a service that is down is started again, one that is up
    but not answering is reloaded, a stuck mail queue is flushed:
 
-   | Check | What Greg does |
+   | Check | What Aster does |
    |-------|----------------|
    | Chat service | restart `aipbx-chat` |
    | Local AI service | restart `aipbx-ai` |
@@ -57,7 +57,7 @@ you:
    | E-mail | restart postfix when it is down, flush the queue when it is stuck |
 
    Everything goes through `aipbx-priv` (the only command the portal may run as root), is audited,
-   and is written to Greg's captain's log. Nothing outside that list is touched — a full disk, an
+   and is written to Aster's captain's log. Nothing outside that list is touched — a full disk, an
    old backup, a carrier that drops calls are reported, not "fixed".
 3. **Re-runs the checks** and says whether each attempt worked.
 4. **Asks questions only when something actually failed.** A healthy system, or one with warnings
@@ -66,9 +66,9 @@ you:
    some — because that part only a person knows.
 
 The finished report is saved as it was at that moment (answers, check results, the call test and
-what Greg did), listed under the checks on this page. A user who is not an administrator sees their
+what Aster did), listed under the checks on this page. A user who is not an administrator sees their
 own answers and the verdict, without the server's technical messages. Type `cancel` (or *iptal*) to
-stop — Greg still tells you which fixes he had already made.
+stop — Aster still tells you which fixes he had already made.
 
 The independent SIP call test is quoted with its evidence: the last Sipfront run when keys are
 entered, otherwise a real `OPTIONS` from this server (SIPp when installed, a built-in probe when

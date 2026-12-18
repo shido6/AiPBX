@@ -412,7 +412,7 @@ features: everything in the installer is in every copy.
 The PBX, the portal and the mobile apps are his work and that of AiPBX's contributors. That is the
 foundation, and it is credited on purpose.
 
-**EchoGuard's layer** — the plain-English change engine, Greg the AI VoIP engineer, and the Echo,
+**EchoGuard's layer** — the plain-English change engine, Aster the AI VoIP engineer, and the Echo,
 Relay and Forge agents — is built by **Kaiel**: [echoguard.s2insights.cloud](https://echoguard.s2insights.cloud) ·
 [github.com/shido6](https://github.com/shido6). The commits that made it are in this repository's
 history, one reason per change.

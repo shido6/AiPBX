@@ -59,7 +59,7 @@ foreach ([
     putenv("{$envName}={$tmpConf}/{$sub}");
 }
 putenv('AI_TTS_DIR=' . $tmpConf . '/tts');
-// Greg's notes and captain's log: a temp directory, so a test that saves
+// Aster's notes and captain's log: a temp directory, so a test that saves
 // settings (which appends a journal entry) never writes into the live one.
 putenv('AIPBX_GREG_DIR=' . $tmpConf . '/greg');
 // The both-mode HEP fan-out list belongs to the signaling daemon, not the

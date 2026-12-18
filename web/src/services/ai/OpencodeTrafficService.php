@@ -2,7 +2,7 @@
 /**
  * The egress ledger for opencode.
  *
- * Greg's brain and the workshop both run the opencode CLI. When that CLI uses a
+ * Aster's brain and the workshop both run the opencode CLI. When that CLI uses a
  * remote model, the prompt it receives leaves this server. This service keeps
  * one encrypted row per attempt — the exact prompt, the final answer or the
  * error, the provider/model, how long it took and who asked — so an
@@ -56,7 +56,7 @@ final class OpencodeTrafficService
     }
 
     /**
-     * Record one attempt. Never throws: a logging failure must not take Greg's
+     * Record one attempt. Never throws: a logging failure must not take Aster's
      * answer down with it. Returns the new id, or 0 when nothing was recorded.
      *
      * @param string      $purpose    chat | proposal

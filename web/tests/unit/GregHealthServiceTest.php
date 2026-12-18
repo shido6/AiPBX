@@ -8,7 +8,7 @@ require_once __DIR__ . '/../../src/services/HealthService.php';
 require_once __DIR__ . '/../../src/services/SipProbeService.php';
 
 /**
- * Greg asking the health-check questions and filling the form in for the user.
+ * Aster asking the health-check questions and filling the form in for the user.
  *
  * The server answers most of a health check itself, so the interview asks only
  * what a machine cannot see. These tests pin the parts that must not drift:
@@ -212,7 +212,7 @@ final class GregHealthServiceTest extends TestCase
             'postfix down is a restart');
         $this->assertSame(['postfix', 'flush'], GregHealthService::plan('mail', 'warn')['args'],
             'a stuck queue is a flush');
-        $this->assertNull(GregHealthService::plan('disk', 'fail'), 'a full disk is not Greg\'s to fix');
+        $this->assertNull(GregHealthService::plan('disk', 'fail'), 'a full disk is not Aster\'s to fix');
         $this->assertNull(GregHealthService::plan('backup', 'warn'), 'a missing backup needs a person');
         $this->assertNull(GregHealthService::plan('trunks', 'fail'), 'a carrier is not a local service');
         $this->assertNull(GregHealthService::plan('chat', 'ok'), 'nothing to do when the check is fine');
@@ -367,7 +367,7 @@ final class GregHealthServiceTest extends TestCase
         $latest = GregHealthService::reports(5);
         $this->assertSame($id, $latest[0]['id'], 'newest report first');
 
-        // Greg's captain's log gets one readable line, with the actor once.
+        // Aster's captain's log gets one readable line, with the actor once.
         require_once __DIR__ . '/../../src/services/GregJournal.php';
         $logged = GregJournal::recentText();
         $this->assertStringContainsString('Health check', $logged);

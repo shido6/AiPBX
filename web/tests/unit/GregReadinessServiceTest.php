@@ -7,7 +7,7 @@ require_once __DIR__ . '/../../src/services/GregReadinessService.php';
 
 /**
  * The temperature bar: the model is already configured, so the score is about
- * what it has been told — the business brief, the systems map, and Greg's own
+ * what it has been told — the business brief, the systems map, and Aster's own
  * notes. Local, cheap, and honest about thin documents.
  */
 final class GregReadinessServiceTest extends TestCase

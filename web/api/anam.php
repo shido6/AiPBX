@@ -12,7 +12,7 @@
  * token instead. No response is cached, and neither the key nor the token is
  * written to a log.
  *
- * Who may start a face: any user who may talk to Greg — the avatar is Greg's
+ * Who may start a face: any user who may talk to Aster — the avatar is Aster's
  * face, not an administrator tool. Who may test the key or change it: the
  * administrator, on /ai-voip-engineer. A persona is billed by the minute, so
  * one browser session may ask for a token once every few seconds; the session
