@@ -7,7 +7,7 @@ require_once __DIR__ . '/../../src/services/ai/OpencodeService.php';
 require_once __DIR__ . '/../../src/services/GregService.php';
 
 /**
- * Greg's workshop: opencode may read and plan, never change anything. These
+ * Aster's workshop: opencode may read and plan, never change anything. These
  * tests pin the gate (off by default), the input rules that keep a bad model
  * name or a too-short task away from the process, the honest "not installed"
  * answer, the read-only permission set, and the narrow intent detection that
@@ -47,7 +47,7 @@ final class OpencodeServiceTest extends TestCase
     public function testOnUnlessSwitchedOffAndModelIsBigPickle(): void
     {
         $s = OpencodeService::settings();
-        $this->assertTrue($s['enabled'], 'Greg can research and draft tools without extra setup');
+        $this->assertTrue($s['enabled'], 'Aster can research and draft tools without extra setup');
         $this->assertSame('opencode/big-pickle', $s['model']);
         $this->assertSame('opencode', $s['bin']);
         $this->assertSame('/var/lib/aipbx/opencode', $s['workspace']);
@@ -173,7 +173,7 @@ final class OpencodeServiceTest extends TestCase
     }
 
     /**
-     * Big Pickle is Greg's brain with no extra setup: the workshop switch is
+     * Big Pickle is Aster's brain with no extra setup: the workshop switch is
      * deliberately left off here. The stub records the argv and the permission
      * set, so this pins the model, --pure, and "read only, nothing else".
      */
@@ -298,7 +298,7 @@ SH;
         }
     }
 
-    // ------------------------------------------------------------ Greg intent
+    // ------------------------------------------------------------ Aster intent
 
     public function testIntentIsSilentForNonAdminsAndWhenSwitchedOff(): void
     {

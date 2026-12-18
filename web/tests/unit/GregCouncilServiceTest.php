@@ -15,8 +15,8 @@ require_once __DIR__ . '/../../src/services/GregCouncilService.php';
  */
 final class GregCouncilServiceTest extends TestCase
 {
-    private const DUTY = ['key' => 'greg', 'name' => 'Greg', 'source' => 'bigpickle'];
-    private const RELIEF = ['key' => 'relief', 'name' => 'Mahir Gul', 'source' => 'system'];
+    private const DUTY = ['key' => 'greg', 'name' => 'Aster', 'source' => 'bigpickle'];
+    private const RELIEF = ['key' => 'relief', 'name' => 'Sage', 'source' => 'system'];
 
     /** @return array<int, array{source: string, prompt: string}> */
     private function recorder(array $replies): array
@@ -50,7 +50,7 @@ final class GregCouncilServiceTest extends TestCase
         $this->assertTrue($out['reviewed']);
         $this->assertTrue($out['agreed']);
         $this->assertFalse($out['reconciled']);
-        $this->assertSame('Mahir Gul', $out['reviewer']);
+        $this->assertSame('Sage', $out['reviewer']);
         $this->assertCount(1, $calls, 'an agreeing reviewer needs no second pass');
         $this->assertSame('system', $calls[0][0], 'the reviewer answers on his own model source');
         $this->assertStringContainsString('Why did calls drop?', $calls[0][1]);
@@ -156,7 +156,7 @@ final class GregCouncilServiceTest extends TestCase
             $called = true;
             return '{"agree": true}';
         };
-        $same = ['name' => 'Greg', 'source' => 'system'];
+        $same = ['name' => 'Aster', 'source' => 'system'];
         $out = GregCouncilService::deliberate('q', 'ctx', 'draft', self::DUTY, $same, $ask);
         $this->assertSame('draft', $out['text']);
         $this->assertFalse($out['reviewed']);

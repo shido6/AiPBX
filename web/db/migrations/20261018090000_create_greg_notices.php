@@ -1,7 +1,7 @@
 <?php
 
 /**
- * AI → VoIP Engineer: the notices Greg shows in the top-bar panel.
+ * AI → VoIP Engineer: the notices Aster shows in the top-bar panel.
  *
  * One row per informing event, deduplicated by dedupe_key inside a 6-hour
  * window (the "do not annoy" rule), with read_at for the panel badge and

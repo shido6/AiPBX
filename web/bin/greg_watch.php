@@ -1,22 +1,22 @@
 #!/usr/bin/env php
 <?php
 /**
- * Greg's watch — AI → VoIP Engineer.
+ * Aster's watch — AI → VoIP Engineer.
  *
  * Runs the portal's own health checks (the same ones Admin → Health checks
  * runs, without sending their e-mails) and turns every genuine problem into a
- * Greg notice: in the avatar panel for certain, by mail for warn/critical
+ * Aster notice: in the avatar panel for certain, by mail for warn/critical
  * outside quiet hours, deduplicated per check for six hours so a repeating
  * fault informs once instead of nagging.
  *
  * "OFF" is not a fault: it means the administrator switched that part off
  * (no trunk configured, network services disabled). INFO is informational.
- * Neither ever becomes a notice — Greg informs, he does not annoy.
+ * Neither ever becomes a notice — Aster informs, he does not annoy.
  *
  *   greg_watch.php            one pass (cron, hourly)
  *   greg_watch.php --verbose  print what happened, for a human or a test
  *
- * Silent and cheap when Greg is disabled: the administrator turns him on
+ * Silent and cheap when Aster is disabled: the administrator turns him on
  * in AI → AI VoIP Engineer.
  */
 
@@ -36,7 +36,7 @@ $say = function (string $line) use ($verbose): void {
 };
 
 if (!GregService::enabled()) {
-    $say('Greg is disabled — nothing to watch.');
+    $say('Aster is disabled — nothing to watch.');
     exit(0);
 }
 

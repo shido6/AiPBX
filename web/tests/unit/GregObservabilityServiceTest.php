@@ -6,7 +6,7 @@ require_once __DIR__ . '/../bootstrap.php';
 require_once __DIR__ . '/../../src/services/GregObservabilityService.php';
 
 /**
- * The gauge behind Greg's evidence: a source that is installed and reachable
+ * The gauge behind Aster's evidence: a source that is installed and reachable
  * fills its share; a configured but unreachable collector fills little; a
  * missing one fills nothing and is named in the prompt as something he cannot
  * read. The arithmetic is pure, so no collector or network is needed.

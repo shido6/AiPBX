@@ -6,7 +6,7 @@ require_once __DIR__ . '/../bootstrap.php';
 require_once __DIR__ . '/../../src/services/AnamService.php';
 
 /**
- * Greg's optional Anam.ai face: nothing is shipped, nothing is switched on by
+ * Aster's optional Anam.ai face: nothing is shipped, nothing is switched on by
  * accident, the browser never gets the key, and every session carries a limit.
  *
  * No test here reaches api.anam.ai: the settings, the payload and the refusal

@@ -1,10 +1,10 @@
-# Give Greg a face and a voice with Anam.ai
+# Give Aster a face and a voice with Anam.ai
 
-Greg already answers in text, from this server's own data. This howto sets up
+Aster already answers in text, from this server's own data. This howto sets up
 an **optional add-on to his configuration**: a video persona that speaks his
 answers aloud. It also shows how the same persona can hold a real two-way
 conversation, join a meeting, and where the honest limits of "call him on an
-extension" are today. The add-on changes nothing about Greg's answers or the
+extension" are today. The add-on changes nothing about Aster's answers or the
 PBX — remove the key and he is exactly what he was before.
 
 Tested on AiPBX 1.33 with the Anam JavaScript SDK 4.29 and the
@@ -12,7 +12,7 @@ Tested on AiPBX 1.33 with the Anam JavaScript SDK 4.29 and the
 
 ## What it does, and what it does not
 
-- **Does:** shows a video persona in Greg's chat panel and speaks Greg's answers
+- **Does:** shows a video persona in Aster's chat panel and speaks Aster's answers
   with `talk()` — the words are still his, produced by AiPBX with this server's
   data, not by Anam's model.
 - **Can listen:** with *Let the avatar listen* switched on, the browser opens
@@ -57,7 +57,7 @@ Two facts decide how this behaves in your portal:
 
 1. Sign up at <https://anam.ai> and open the dashboard.
 2. **Personas → New persona.** Choose an avatar and a voice, and name it (for
-   example *Greg*).
+   example *Aster*).
 3. Leave the persona's own LLM at its default **unless you want the listening
    mode** — then give it a model and a prompt, because that is what answers.
 4. Copy the **persona id** (a short string of letters, digits and dashes).
@@ -76,7 +76,7 @@ like a password: entered only in the portal, never in a file in the repository.
 4. **Save.** The key is encrypted with the installation's settings key; the field
    is a password field, and empty means "unchanged". **Remove key** deletes it.
 5. **Test saved settings** asks Anam for the persona and shows its name.
-6. Tick **Show the avatar in Greg's chat** and save. Switching it on without both
+6. Tick **Show the avatar in Aster's chat** and save. Switching it on without both
    halves is refused rather than stored.
 
 Every change writes an audit row (who, when, on or off, session length) — never
@@ -84,13 +84,13 @@ the key, never a token.
 
 ## Step 4 — Use it
 
-Open **Chat**; Greg's panel now has a person icon next to the send button.
+Open **Chat**; Aster's panel now has a person icon next to the send button.
 
 - Click it: the face appears and the countdown starts.
-- Ask Greg something: the answer appears as text and is spoken.
+- Ask Aster something: the answer appears as text and is spoken.
 - **Let the avatar listen** (on the settings card) changes the mode: the browser
   asks for the microphone once, the persona answers by voice with its own model,
-  and Greg's written answers are no longer spoken over it.
+  and Aster's written answers are no longer spoken over it.
 - Click again, press stop, leave the page, or reach the limit to end the session.
 
 The page never sees the API key. It receives a **session token** minted on the
@@ -121,7 +121,7 @@ name it joins with. Only the meeting *host* is written to the audit log — a
 meeting link is often the only thing standing between a stranger and the room.
 
 **Extensions (not native — a bridge).** Anam publishes no SIP, PSTN or phone
-number interface, so "dial 701 and talk to Greg" cannot be done by pointing
+number interface, so "dial 701 and talk to Aster" cannot be done by pointing
 Asterisk at Anam. The documented building blocks for that are:
 
 - **Pipecat** with `AnamTransport` — a Python agent that owns STT, LLM and TTS
@@ -153,7 +153,7 @@ AiPBX today is the browser face, the listening mode and the meeting invites.
 | `web/assets/js/greg_avatar.js` | mounts the stream, speaks answers, owns the countdown and the microphone switch |
 
 Ideas that fit the same shape: per-role personas (store one id per role), a
-"Greg joins this call" button on the CDR page, or a LiveKit room per
+"Aster joins this call" button on the CDR page, or a LiveKit room per
 conference — the persona is a participant, and the PBX decides which room.
 
 ## Troubleshooting

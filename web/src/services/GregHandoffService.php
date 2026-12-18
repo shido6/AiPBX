@@ -1,15 +1,15 @@
 <?php
 /**
- * The relief engineer: who has the phones when Greg is off duty.
+ * The relief engineer: who has the phones when Aster is off duty.
  *
- * Greg's relief window is its own setting — the window in which the relief
- * engineer, if configured, takes over. He reads Greg's handover (the onboarding
+ * Aster's relief window is its own setting — the window in which the relief
+ * engineer, if configured, takes over. He reads Aster's handover (the onboarding
  * brief, AGENTS.md, the captain's log) and answers with his own model source,
  * so the shift is covered by a different pair of eyes rather than a silent
  * assistant.
  *
  * A handoff is a real event, not a label: both engineers must be able to see
- * what changed and why, so it is written to AGENTS.md (the part Greg reads
+ * what changed and why, so it is written to AGENTS.md (the part Aster reads
  * first) and to the captain's log, and audited. The notes are bounded — the
  * last ten handoffs — and the administrator's own words in AGENTS.md are
  * never dropped to make room.
@@ -57,7 +57,7 @@ class GregHandoffService
     public static function scheduled(): string
     {
         $settings = GregService::settings();
-        // Nobody is on duty while Greg is switched off, and a disabled relief
+        // Nobody is on duty while Aster is switched off, and a disabled relief
         // engineer never covers for him.
         if (!$settings['enabled'] || !$settings['relief_enabled']) {
             return 'greg';
@@ -87,7 +87,7 @@ class GregHandoffService
         if (!GregService::settings()['enabled']) {
             return null;
         }
-        // The relief engineer exists only while Greg has someone to hand to.
+        // The relief engineer exists only while Aster has someone to hand to.
         if (!GregService::settings()['relief_enabled']) {
             if (self::state() !== null) {
                 self::clear();

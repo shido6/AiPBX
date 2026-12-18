@@ -6,7 +6,7 @@ require_once __DIR__ . '/../bootstrap.php';
 require_once __DIR__ . '/../../src/services/GregJournal.php';
 
 /**
- * Greg's memory on disk: AGENTS.md plus a captain's log per UTC day.
+ * Aster's memory on disk: AGENTS.md plus a captain's log per UTC day.
  *
  * These tests pin the things an assistant's notes must get right — they are
  * outside git, survive updates, never accept a browser-supplied path, refuse

@@ -7,14 +7,14 @@
  * meant to watch: carriers and trunks, the CRM and ticketing behind them, the
  * monitoring and alerting around them, access and ownership, and the things
  * that are deliberately out of scope. A new engineer needs both maps before
- * they can be trusted with a production PBX; Greg is no different.
+ * they can be trusted with a production PBX; Aster is no different.
  *
  * Storage follows GregBrief and GregJournal: a plain markdown file under
  * /var/lib/aipbx/greg, outside the git checkout, atomic writes, 0640, and no
  * path ever comes from the browser. Only .md/.markdown/.txt, UTF-8, and a size
  * that is refused rather than truncated.
  *
- * Reference: the readiness card is what asks for this file; Greg reads it on
+ * Reference: the readiness card is what asks for this file; Aster reads it on
  * every answer once it exists.
  */
 
@@ -142,7 +142,7 @@ final class GregSystems
     }
 
     /**
-     * The block Greg reads before answering. Empty until there is a document,
+     * The block Aster reads before answering. Empty until there is a document,
      * so the prompt is unchanged on an installation that has not written one.
      */
     public static function context(): string
@@ -195,7 +195,7 @@ who owns an account instead.
 - How each one talks to the PBX (AMI, API, webhook, database, screen-pop):
 - Which integrations break calls if they are down, and which only lose data:
 
-## 4. What Greg should watch
+## 4. What Aster should watch
 
 - The numbers that matter: answer rate, missed calls, queue time, trunk state:
 - Thresholds worth an alert, and who receives it:

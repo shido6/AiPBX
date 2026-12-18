@@ -11,7 +11,7 @@ require_once __DIR__ . '/../services/GregObservabilityService.php';
 require_once __DIR__ . '/../services/AsteriskDocsService.php';
 
 /**
- * /ai-voip-engineer — AI → AI VoIP Engineer (admin only): the Greg entity.
+ * /ai-voip-engineer — AI → AI VoIP Engineer (admin only): the Aster entity.
  * He is off until an administrator enables him here; this page also names
  * him, picks his model source (system / free tiers with their limits
  * shown), decides whether the top-bar avatar and token counter appear,
@@ -45,7 +45,7 @@ class AiVoipEngineerController extends BaseController
             exit;
         }
 
-        // Two small downloads: the template Greg hands over, and the brief as
+        // Two small downloads: the template Aster hands over, and the brief as
         // it stands. Admin-only by the line above; no path comes from the URL.
         $download = (string) ($_GET['brief'] ?? '');
         if ($download === 'template' || $download === 'current') {

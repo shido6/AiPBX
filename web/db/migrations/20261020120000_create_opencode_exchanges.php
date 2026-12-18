@@ -6,15 +6,15 @@ use Phinx\Migration\AbstractMigration;
 use Phinx\Db\Adapter\MysqlAdapter;
 
 /**
- * What Greg handed to opencode and what came back.
+ * What Aster handed to opencode and what came back.
  *
- * opencode is used for two jobs: Greg's chat answer and the workshop proposal.
+ * opencode is used for two jobs: Aster's chat answer and the workshop proposal.
  * When its model is not local, the prompt and the answer leave the server and
  * must be auditable. One row per attempt records the exact prompt, the final
  * answer (or the honest error), model/provider, duration and who asked.
  *
  * Payloads are encrypted with SecretBox (AIPBX_SETTINGS_KEY / the local key
- * file), so a database dump alone does not reveal what a customer told Greg.
+ * file), so a database dump alone does not reveal what a customer told Aster.
  * The row keeps sizes and hashes for the interface; the bytes stay bounded by
  * the service. Local providers are not recorded.
  */

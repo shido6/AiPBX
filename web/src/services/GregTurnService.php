@@ -1,6 +1,6 @@
 <?php
 /**
- * One durable ledger row per Greg turn.
+ * One durable ledger row per Aster turn.
  *
  * The row is written before the model runs and completed after it answers.
  * A retry with the same turn_id returns the stored response instead of

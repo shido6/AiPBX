@@ -1,8 +1,8 @@
 <?php
 /**
- * Greg's hands — opencode, but only to PROPOSE.
+ * Aster's hands — opencode, but only to PROPOSE.
  *
- * On by default, like Greg himself; the switch on AI → Echo turns it off.
+ * On by default, like Aster himself; the switch on AI → Echo turns it off.
  * opencode can read a codebase, consult docs and write a plan. It is not
  * allowed to change anything here: every job runs with edit/write/bash/
  * external_directory DENIED (OPENCODE_PERMISSION), in an empty throwaway
@@ -12,7 +12,7 @@
  *
  * That is deliberate. opencode's docs offer permission rules, not a sandbox,
  * and "add a tool from GitHub" means running code from the internet on a PBX.
- * Greg proposes the tool and the exact config; a human decides.
+ * Aster proposes the tool and the exact config; a human decides.
  */
 
 require_once __DIR__ . '/CloudAiService.php';
@@ -288,7 +288,7 @@ class OpencodeService
     }
 
     /**
-     * Ask opencode for an answer — Greg's Big Pickle brain.
+     * Ask opencode for an answer — Aster's Big Pickle brain.
      *
      * No API key, no account, no extra configuration: the model ships with
      * the CLI. This path is deliberately independent of the workshop switch,
@@ -512,7 +512,7 @@ class OpencodeService
 
         // A provider refusal (free-tier limit, offline) arrives as an error
         // event, not as an answer. Surface it honestly instead of showing the
-        // JSON to the administrator as if it were Greg's reply.
+        // JSON to the administrator as if it were Aster's reply.
         if ($providerError = self::extractError($out)) {
             throw new CloudAiException(mb_substr($providerError, 0, 280));
         }
@@ -552,7 +552,7 @@ class OpencodeService
                 }
             }
             // Final answer parts only: reasoning/thinking parts are the model
-            // talking to itself, and they must not appear as Greg's reply.
+            // talking to itself, and they must not appear as Aster's reply.
             if (isset($ev['part']['text']) && is_string($ev['part']['text'])
                 && ($ev['part']['type'] ?? 'text') === 'text') {
                 $texts[] = trim(self::stripThinking($ev['part']['text']));

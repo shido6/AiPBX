@@ -5459,17 +5459,17 @@ Vaš telefon će zazvoniti.',
     'phonedisc.settings_saved' => 'Podešavanja otkrivanja telefona sačuvana. Sledeće pokretanje (u roku od 5 minuta) će ih koristiti.',
     'phonedisc.engine_never' => 'Motor još nije pokrenut. Postoji li cron zapis aipbx-phone-discovery? (php web/bin/aipbx_phone_discovery.php status)',
 
-    // Fork-only strings: the Greg / AI VoIP Engineer, AI Echo and call-quality
+    // Fork-only strings: the Aster / AI VoIP Engineer, AI Echo and call-quality
     // screens, which upstream does not carry. Untranslated keys elsewhere show
     // English, so only the strings the fork already translated appear here.
     'ai_echo.keys_set' => 'Keys set',
     'ai_echo.title' => 'Echo — SIP troubleshooting',
-    'ai_echo.help_body' => 'Echo links Sipfront\'s SIP test runs to this server\'s own call data, so Greg answers with evidence instead of a guess. Read-only: nothing here changes the PBX.',
-    'ai_echo.enable' => 'Let Greg use Echo for troubleshooting',
+    'ai_echo.help_body' => 'Echo links Sipfront\'s SIP test runs to this server\'s own call data, so Aster answers with evidence instead of a guess. Read-only: nothing here changes the PBX.',
+    'ai_echo.enable' => 'Let Aster use Echo for troubleshooting',
     'ai_echo.public_key' => 'Sipfront public key',
     'ai_echo.secret_key' => 'Sipfront secret key',
     'ai_echo.test_id' => 'Test ID (optional)',
-    'ai_echo.not_configured' => 'No Sipfront keys yet — Greg uses this server\'s own data only.',
+    'ai_echo.not_configured' => 'No Sipfront keys yet — Aster uses this server\'s own data only.',
     'ai_echo.connected' => 'Connected — Sipfront answered',
     'ai_echo.no_runs' => 'No runs returned.',
     'ai_echo.recent_runs' => 'Recent Sipfront runs',

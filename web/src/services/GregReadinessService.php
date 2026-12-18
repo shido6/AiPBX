@@ -1,6 +1,6 @@
 <?php
 /**
- * How ready is Greg, really?
+ * How ready is Aster, really?
  *
  * The model is not the bottleneck — it is already there, chosen when the
  * entity was set up. The bottleneck is what it has been told. A new engineer
@@ -9,13 +9,13 @@
  * the administrator can act on: 0–100, shown as a temperature.
  *
  * The score is deliberately local and cheap — file reads, no model call, no
- * database write on a page view. Greg reads the same documents with the model
+ * database write on a page view. Aster reads the same documents with the model
  * when he answers; this only says whether they exist and how much of the
  * template they cover.
  *
  *   50  business brief (6 onboarding answers, or a substantial file)
  *   35  systems map (sections of the template, or a substantial file)
- *   15  Greg's own notes (AGENTS.md)
+ *   15  Aster's own notes (AGENTS.md)
  */
 
 require_once __DIR__ . '/GregBrief.php';

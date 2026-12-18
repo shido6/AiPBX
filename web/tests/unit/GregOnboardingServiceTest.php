@@ -6,7 +6,7 @@ require_once __DIR__ . '/../bootstrap.php';
 require_once __DIR__ . '/../../src/services/GregOnboardingService.php';
 
 /**
- * Greg's first week: the six questions a new engineer asks, one at a time,
+ * Aster's first week: the six questions a new engineer asks, one at a time,
  * and the answers written into the same onboarding brief he would be handed.
  *
  * These tests pin what must not drift: the order of the questions, that the

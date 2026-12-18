@@ -1,27 +1,27 @@
 <?php
 /**
- * Greg's copy of the official Asterisk documentation.
+ * Aster's copy of the official Asterisk documentation.
  *
  * The business brief and the systems map say what is true *here*; neither of
  * them should have to explain what PJSIP is, what a hangup cause 21 means, or
  * why NAT eats one-way audio. That knowledge belongs upstream, so this keeps a
  * small, curated slice of docs.asterisk.org on the server — a fixed list of
  * pages, fetched from the documentation repository, stored as plain markdown
- * next to Greg's notes, and quoted with its source when it is relevant.
+ * next to Aster's notes, and quoted with its source when it is relevant.
  *
  * Why a cache instead of a live lookup:
- *  - an AiPBX box often runs where there is no internet, and Greg must still
+ *  - an AiPBX box often runs where there is no internet, and Aster must still
  *    know Asterisk there;
  *  - a question must not wait on GitHub, nor fail because GitHub is down;
  *  - the prompt gets a handful of relevant excerpts, not a 400 KB manual.
  *
  * Nothing is downloaded on a page view or on a chat message. An administrator
- * asks for it once, and can refresh or remove it from the Greg page. The URLs
+ * asks for it once, and can refresh or remove it from the Aster page. The URLs
  * come from this file only — no path from a request ever reaches the fetcher.
  *
  * The upstream text is CC BY-SA 3.0 US (The Asterisk Project). It is stored
  * unmodified apart from Markdown cleanup, shown with its source URL and licence
- * in the page and in Greg's prompt.
+ * in the page and in Aster's prompt.
  */
 
 require_once __DIR__ . '/GregJournal.php';
@@ -43,7 +43,7 @@ final class AsteriskDocsService
      * The slice of the manual this product actually needs: SIP/PJSIP, the
      * dialplan, CDRs and interfaces, core files, and the failures an operator
      * meets at 02:00. Adding a page is a code change on purpose — a crawler
-     * would grow the prompt and the disk without anyone choosing what Greg
+     * would grow the prompt and the disk without anyone choosing what Aster
      * believes.
      *
      * slug => [title, path in asterisk/documentation/docs]
@@ -166,7 +166,7 @@ final class AsteriskDocsService
         return self::dir() . '/index.json';
     }
 
-    /** The public page for a catalog entry — what Greg cites. */
+    /** The public page for a catalog entry — what Aster cites. */
     public static function url(string $path): string
     {
         $url = rtrim(self::HOME, '/') . '/' . preg_replace('/\.md$/', '', $path);
@@ -217,7 +217,7 @@ final class AsteriskDocsService
      * Fetch the curated pages and replace the cache page by page.
      *
      * A page that cannot be fetched keeps its previous copy, so a flaky
-     * network never leaves Greg knowing less than he did before. The call
+     * network never leaves Aster knowing less than he did before. The call
      * fails only when there is nothing usable left at all.
      *
      * @param callable(string):array{ok:bool, body:string, error:string}|null $fetcher
@@ -278,7 +278,7 @@ final class AsteriskDocsService
             $saved++;
         }
 
-        // A page dropped from the catalog must not linger in Greg's prompt.
+        // A page dropped from the catalog must not linger in Aster's prompt.
         foreach (glob(self::dir() . '/*.md') ?: [] as $file) {
             if (!isset(self::PAGES[basename($file, '.md')])) {
                 @unlink($file);
@@ -323,7 +323,7 @@ final class AsteriskDocsService
     // -------------------------------------------------------------- retrieval
 
     /**
-     * Context block for Greg's prompt. Empty when nothing is cached or when
+     * Context block for Aster's prompt. Empty when nothing is cached or when
      * the question has no words the documentation also uses — a greeting must
      * not drag 4 KB of PJSIP into the model's window.
      */

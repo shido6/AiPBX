@@ -8,7 +8,7 @@ use Phinx\Migration\AbstractMigration;
  * Proof of a quality incident.
  *
  * `pbx_signaling_events` is the live stream and is pruned by the signaling
- * retention setting. When Greg decides a call is poor, the evidence that led
+ * retention setting. When Aster decides a call is poor, the evidence that led
  * to that decision is copied here: the sampled RTCP counters (time, peer,
  * SSRC, fraction lost, cumulative loss, jitter), the thresholds that were
  * applied, the trunk match, and the action he took. That is the trail a VoIP

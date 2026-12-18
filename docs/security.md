@@ -113,7 +113,7 @@ External database queries in IVR data steps and plugins run in strictly enforced
 
 ## AI egress (opencode)
 
-Greg's opencode brain and the workshop can use a remote model. Every exchange with a remote provider is
+Aster's opencode brain and the workshop can use a remote model. Every exchange with a remote provider is
 recorded on **AI → Echo → opencode traffic**, admin only: the exact prompt handed to the CLI, the final
 answer or error, the provider/model, duration, and who asked. Local providers (`ollama`, `lmstudio`,
 `llamacpp`, …) are not recorded. Payloads are encrypted with `SecretBox` — the installation key in

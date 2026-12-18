@@ -6,7 +6,7 @@ require_once __DIR__ . '/../bootstrap.php';
 require_once __DIR__ . '/../../src/services/GregService.php';
 
 /**
- * Greg, the AI VoIP Engineer: the gate (off until enabled), the rename, the
+ * Aster, the AI VoIP Engineer: the gate (off until enabled), the rename, the
  * model-source choice, and the "inform, do not annoy" notice rules — dedupe
  * inside six hours, mail only for warn/critical, never inside quiet hours.
  */
@@ -20,10 +20,10 @@ final class GregServiceTest extends TestCase
         $this->db->exec('DELETE FROM pbx_greg_notices');
         $this->db->exec("DELETE FROM sys_settings WHERE setting_key LIKE 'greg.%'");
         // Enabled, in-app only: notice tests must never reach the mailer.
-        // The relief engineer is tested on its own; keep Greg's persona tests
+        // The relief engineer is tested on its own; keep Aster's persona tests
         // independent of the hour the suite happens to run at.
         $this->set(['enabled' => '1', 'show_avatar' => '1', 'show_tokens' => '1',
-                    'notice_email' => '0', 'name' => 'Greg', 'model_source' => 'system',
+                    'notice_email' => '0', 'name' => 'Aster', 'model_source' => 'system',
                     'quiet_hours' => '22:00-07:00', 'relief_enabled' => '0']);
     }
 
@@ -56,14 +56,14 @@ final class GregServiceTest extends TestCase
     {
         $this->db->exec("DELETE FROM sys_settings WHERE setting_key LIKE 'greg.%'");
         $s = GregService::settings();
-        $this->assertFalse($s['enabled'], 'Greg must be off by default');
+        $this->assertFalse($s['enabled'], 'Aster must be off by default');
         $this->assertFalse(GregService::avatarVisible());
-        $this->assertSame('Greg', $s['name']);
+        $this->assertSame('Aster', $s['name']);
         $this->assertSame('bigpickle', $s['model_source'], 'Big Pickle is preselected — no key, no setup');
         $this->assertSame(GregService::QUIET_DEFAULT, $s['quiet_hours']);
-        $this->assertSame(GregService::DEFAULT_RELIEF, $s['relief_name'], 'the relief engineer is named Mahir Gul by default');
+        $this->assertSame(GregService::DEFAULT_RELIEF, $s['relief_name'], 'the relief engineer is named Sage by default');
         $this->assertTrue($s['relief_enabled'], 'quiet hours are covered by default');
-        $this->assertSame('system', $s['relief_model_source'], 'and he starts on the system chain, not Greg\'s free model');
+        $this->assertSame('system', $s['relief_model_source'], 'and he starts on the system chain, not Aster\'s free model');
         $this->assertSame(['skipped' => 'disabled'], GregService::notify('warn', 'x', 'y'));
         $this->assertTrue($s['delegate'], 'splitting a complex question is available by default');
     }
@@ -73,10 +73,10 @@ final class GregServiceTest extends TestCase
         $this->set(['delegate' => '1']);
         $this->assertTrue(GregService::settings()['delegate']);
 
-        GregService::save(['greg_name' => 'Greg', 'greg_delegate' => '']);
+        GregService::save(['greg_name' => 'Aster', 'greg_delegate' => '']);
         $this->assertFalse(GregService::settings()['delegate'], 'an unchecked box turns delegation off');
 
-        GregService::save(['greg_name' => 'Greg', 'greg_delegate' => '1']);
+        GregService::save(['greg_name' => 'Aster', 'greg_delegate' => '1']);
         $this->assertTrue(GregService::settings()['delegate']);
     }
 
@@ -99,10 +99,10 @@ final class GregServiceTest extends TestCase
 
     public function testTheSpellingOfHisNameDoesNotMatter(): void
     {
-        foreach (['greg', 'GREG', 'Greg'] as $spelling) {
+        foreach (['greg', 'GREG', 'Aster'] as $spelling) {
             $this->set(['name' => $spelling]);
-            $this->assertSame('Greg', GregService::settings()['name'], $spelling . ' is still Greg');
-            $this->assertSame('Greg', GregService::displayName());
+            $this->assertSame('Aster', GregService::settings()['name'], $spelling . ' is still Aster');
+            $this->assertSame('Aster', GregService::displayName());
         }
         // A real rename is not touched: only his own name is canonicalised.
         $this->set(['name' => 'Gregory']);
@@ -113,7 +113,7 @@ final class GregServiceTest extends TestCase
     public function testSavingHisNameInLowerCaseStoresGreg(): void
     {
         GregService::save(['greg_name' => 'greg', 'greg_quiet_hours' => '22:00-07:00']);
-        $this->assertSame('Greg', GregService::settings()['name']);
+        $this->assertSame('Aster', GregService::settings()['name']);
     }
 
     // ----------------------------------------------------------- settings
@@ -132,7 +132,7 @@ final class GregServiceTest extends TestCase
         } catch (CloudAiException $e) {
             $this->assertSame(t('ai_voip_engineer.err_quiet'), $e->getMessage());
         }
-        $this->assertSame('Greg', GregService::displayName(), 'nothing was half-saved');
+        $this->assertSame('Aster', GregService::displayName(), 'nothing was half-saved');
     }
 
     public function testSavePersistsEveryChoiceAndWritesTheAuditRow(): void
@@ -163,30 +163,30 @@ final class GregServiceTest extends TestCase
     public function testReliefSettingsAreSavedAndItsNameIsValidated(): void
     {
         GregService::save([
-            'greg_name' => 'Greg',
+            'greg_name' => 'Aster',
             'greg_relief_enabled' => '1',
-            'greg_relief_name' => 'Mahir Gul',
+            'greg_relief_name' => 'Sage',
             'greg_relief_model_source' => 'ling',
         ]);
         $s = GregService::settings();
         $this->assertTrue($s['relief_enabled']);
-        $this->assertSame('Mahir Gul', $s['relief_name']);
+        $this->assertSame('Sage', $s['relief_name']);
         $this->assertSame('ling', $s['relief_model_source']);
 
         try {
-            GregService::save(['greg_name' => 'Greg', 'greg_relief_name' => '<script>']);
+            GregService::save(['greg_name' => 'Aster', 'greg_relief_name' => '<script>']);
             $this->fail('a name with markup must be refused');
         } catch (CloudAiException $e) {
             $this->assertSame(t('ai_voip_engineer.err_relief_name'), $e->getMessage());
         }
-        $this->assertSame('Mahir Gul', GregService::settings()['relief_name'], 'nothing was half-saved');
+        $this->assertSame('Sage', GregService::settings()['relief_name'], 'nothing was half-saved');
     }
 
     public function testReliefHoursHandThePhonesToTheReliefEngineerWithItsOwnModel(): void
     {
         $this->set([
-            'enabled' => '1', 'name' => 'Greg', 'model_source' => 'bigpickle',
-            'relief_enabled' => '1', 'relief_name' => 'Mahir Gul', 'relief_model_source' => 'ling',
+            'enabled' => '1', 'name' => 'Aster', 'model_source' => 'bigpickle',
+            'relief_enabled' => '1', 'relief_name' => 'Sage', 'relief_model_source' => 'ling',
             'quiet_hours' => date('H:i', time() - 60) . '-' . date('H:i', time() + 3600),
             'relief_hours' => date('H:i', time() - 60) . '-' . date('H:i', time() + 3600),
         ]);
@@ -194,24 +194,24 @@ final class GregServiceTest extends TestCase
 
         $duty = GregService::onDuty();
         $this->assertTrue($duty['relief']);
-        $this->assertSame('Mahir Gul', $duty['name']);
+        $this->assertSame('Sage', $duty['name']);
         $this->assertSame('ling', $duty['source'], 'the night answers on its own provider');
 
         $p = GregService::persona();
-        $this->assertStringContainsString('Mahir Gul', $p);
+        $this->assertStringContainsString('Sage', $p);
         $this->assertStringContainsString('relief VoIP engineer', $p);
         $this->assertStringContainsString('night shift', $p);
         $this->assertStringContainsString('Evidence before theory', $p, 'the judgement is shared');
 
         $prompt = GregService::promptFor('Is the trunk up?', [['role' => 'user', 'content' => 'Is the trunk up?']]);
-        $this->assertStringEndsWith('Mahir Gul:', $prompt,
+        $this->assertStringEndsWith('Sage:', $prompt,
             'the conversation is signed by the engineer actually on duty');
         $this->assertStringNotContainsString("\nGreg:", $prompt);
     }
 
     public function testAnUnknownModelSourceFallsBackToTheSystemChain(): void
     {
-        GregService::save(['greg_name' => 'Greg', 'greg_model_source' => 'openai-magic']);
+        GregService::save(['greg_name' => 'Aster', 'greg_model_source' => 'openai-magic']);
         $this->assertSame('bigpickle', GregService::settings()['model_source']);
     }
 
@@ -384,7 +384,7 @@ final class GregServiceTest extends TestCase
             ]);
             $this->assertStringContainsString('Observability coverage on this PBX:', $prompt);
             $this->assertStringContainsString('Nothing is captured or queryable', $prompt,
-                'with no source, Greg is told to ask for the evidence instead of inventing it');
+                'with no source, Aster is told to ask for the evidence instead of inventing it');
         } finally {
             $this->db->exec("DELETE FROM sys_settings WHERE setting_key LIKE 'hep.%'");
             $this->db->exec("DELETE FROM sys_settings WHERE setting_key = 'greg.opencode_workspace'");
@@ -420,27 +420,27 @@ final class GregServiceTest extends TestCase
     public function testTheTwoEngineersAreCounterpartsAndConferByDefault(): void
     {
         $this->set([
-            'relief_enabled' => '1', 'relief_name' => 'Mahir Gul',
+            'relief_enabled' => '1', 'relief_name' => 'Sage',
             'relief_model_source' => 'system', 'model_source' => 'bigpickle',
         ]);
         $this->assertTrue(GregService::settings()['council'], 'the council is on by default');
 
-        $other = GregService::counterpart(['key' => 'greg', 'name' => 'Greg', 'source' => 'bigpickle']);
-        $this->assertSame('Mahir Gul', $other['name']);
+        $other = GregService::counterpart(['key' => 'greg', 'name' => 'Aster', 'source' => 'bigpickle']);
+        $this->assertSame('Sage', $other['name']);
         $this->assertSame('system', $other['source']);
 
-        $back = GregService::counterpart(['key' => 'relief', 'name' => 'Mahir Gul', 'source' => 'system']);
-        $this->assertSame('Greg', $back['name']);
+        $back = GregService::counterpart(['key' => 'relief', 'name' => 'Sage', 'source' => 'system']);
+        $this->assertSame('Aster', $back['name']);
         $this->assertSame('bigpickle', $back['source']);
     }
 
     public function testReliefHoursAreSavedSeparatelyFromQuietHours(): void
     {
         GregService::save([
-            'greg_name' => 'Greg',
+            'greg_name' => 'Aster',
             'greg_quiet_hours' => '22:00-07:00',
             'greg_relief_hours' => '01:00-05:00',
-            'greg_relief_name' => 'Mahir Gul',
+            'greg_relief_name' => 'Sage',
             'greg_relief_enabled' => '1',
         ]);
 
@@ -453,8 +453,8 @@ final class GregServiceTest extends TestCase
     public function testTheCouncilCanBeTurnedOffInTheSettings(): void
     {
         $form = [
-            'greg_name' => 'Greg', 'greg_quiet_hours' => '22:00-07:00',
-            'greg_relief_name' => 'Mahir Gul', 'greg_relief_enabled' => '1',
+            'greg_name' => 'Aster', 'greg_quiet_hours' => '22:00-07:00',
+            'greg_relief_name' => 'Sage', 'greg_relief_enabled' => '1',
         ];
         GregService::save($form);
         $this->assertFalse(GregService::settings()['council'], 'an unchecked box turns the council off');

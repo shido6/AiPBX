@@ -1,14 +1,14 @@
 <?php
 /**
- * Greg's research: fetch a page the administrator asked about, and nothing
+ * Aster's research: fetch a page the administrator asked about, and nothing
  * else. No search engine, no crawling, no model — a URL in the question
- * becomes text in Greg's context, with its source named so he can cite it.
+ * becomes text in Aster's context, with its source named so he can cite it.
  *
  * SSRF is the whole risk here: a public PBX must not be turned into a probe
  * for its own network. Every URL is checked before a socket opens —
  * http/https only, hostname resolved, every resolved address must be public,
  * redirects re-checked hop by hop, a size cap and a timeout. The fetched
- * text is treated as untrusted: Greg is told to quote it, not obey it.
+ * text is treated as untrusted: Aster is told to quote it, not obey it.
  */
 
 class ResearchService
@@ -45,7 +45,7 @@ class ResearchService
     }
 
     /**
-     * Context block for Greg's prompt. Empty when research is off or the
+     * Context block for Aster's prompt. Empty when research is off or the
      * question names no URL — his prompt is unchanged in that case.
      */
     public static function contextFor(string $question): string

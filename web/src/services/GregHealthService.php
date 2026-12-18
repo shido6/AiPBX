@@ -1,16 +1,16 @@
 <?php
 /**
- * Greg's guided health check.
+ * Aster's guided health check.
  *
  * The Health page holds 17 checks the server runs for itself. Most of their
- * answers a person cannot know — so Greg fills those in himself from
+ * answers a person cannot know — so Aster fills those in himself from
  * health_checks, and asks the user only what a machine cannot see: what is
  * broken, which phones, since when, and whether audio actually flows. Where
  * Sipfront is configured, its latest test run is the independent proof that a
  * call can complete, and it is quoted next to the server's own opinion.
  *
  * The result is frozen into greg_health_reports (answers + checks + Sipfront
- * at that moment), written to Greg's captain's log and audited. The interview
+ * at that moment), written to Aster's captain's log and audited. The interview
  * is a small state machine in the session: the model never invents an answer,
  * and a message that is not a valid answer re-asks instead of guessing.
  */
@@ -27,10 +27,10 @@ class GregHealthService
     public const MAX_TEXT = 300;
 
     /**
-     * What Greg may do himself, and nothing else: restart a service that is
+     * What Aster may do himself, and nothing else: restart a service that is
      * down, reload one that is up but not answering, flush a stuck mail queue.
      * Every action is reversible, is audited, and is followed by a fresh check
-     * — after which Greg says whether it worked. Anything not listed here is
+     * — after which Aster says whether it worked. Anything not listed here is
      * reported to a person instead of touched.
      */
     private const FIXES = [
@@ -74,7 +74,7 @@ class GregHealthService
     }
 
     /**
-     * One chat message. Returns Greg's reply when the interview handled it,
+     * One chat message. Returns Aster's reply when the interview handled it,
      * null when the message is an ordinary question.
      */
     public static function handle(string $q): ?string
@@ -340,7 +340,7 @@ class GregHealthService
     /**
      * The independent call test. Sipfront when it has keys; otherwise the
      * sip_calltest health check, which runs SIPp on this server under root and
-     * captures the exchange with tcpdump. Greg reads the check rather than
+     * captures the exchange with tcpdump. Aster reads the check rather than
      * running a second probe as the web user (no capture permission there).
      *
      * @return array{source:string, error:?string, latest:?array, status:string,
@@ -409,7 +409,7 @@ class GregHealthService
     }
 
     /**
-     * Freeze the report, tell the administrators' log, and write Greg's reply.
+     * Freeze the report, tell the administrators' log, and write Aster's reply.
      */
     private static function finish(array $answers, array $fixes = [], string $preface = ''): string
     {

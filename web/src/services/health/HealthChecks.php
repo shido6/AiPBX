@@ -150,7 +150,7 @@ final class HealthChecks
      *
      * Done with a socket rather than the curl binary or file_get_contents: a
      * server without curl, or with allow_url_fopen off (hardened installs),
-     * used to report a working portal as broken — and Greg would then reload
+     * used to report a working portal as broken — and Aster would then reload
      * Apache for it on every single health check.
      *
      * The HTTPS ports come from Apache's own SSL virtual hosts (443 is only

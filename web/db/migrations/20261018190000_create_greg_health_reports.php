@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Health checks Greg ran with a user: the answers the person gave, the state
+ * Health checks Aster ran with a user: the answers the person gave, the state
  * the server reported (health_checks) and the Sipfront call test, frozen at
  * that moment. A report is a record of what was true when someone complained,
  * so it is never recomputed.

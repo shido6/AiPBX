@@ -1,9 +1,9 @@
 <?php
 /**
  * AI → VoIP Engineer API (any logged-in user; CSRF required).
- *   POST action=chat message=  → Greg's reply (session history, 12 deep)
+ *   POST action=chat message=  → Aster's reply (session history, 12 deep)
  *   POST action=mark_read      → clear the notices badge
- * Disabled Greg answers honestly for chat and skips nothing elsewhere —
+ * Disabled Aster answers honestly for chat and skips nothing elsewhere —
  * the top-bar widget only renders when he is enabled.
  */
 require_once __DIR__ . '/_bootstrap.php';

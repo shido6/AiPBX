@@ -138,7 +138,7 @@ $is_collapsed_cookie = $is_collapsed_cookie ?? (isset($_COOKIE['sidebar_collapse
             </div>
         <?php endif; ?>
         <?php
-        // Greg — the AI VoIP Engineer entity: avatar top-right (the logo
+        // Aster — the AI VoIP Engineer entity: avatar top-right (the logo
         // sits top-left), token counter beside it, notices panel under it.
         require_once __DIR__ . '/../src/services/GregService.php';
         if (GregService::avatarVisible()):

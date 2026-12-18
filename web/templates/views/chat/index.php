@@ -86,7 +86,7 @@ $greg_readiness = $greg_readiness ?? null;
             </div>
 
             <?php if (GregService::enabled()): ?>
-            <!-- Greg, the AI VoIP Engineer: his status lives in the top bar,
+            <!-- Aster, the AI VoIP Engineer: his status lives in the top bar,
                  the conversation lives here. -->
             <div data-greg-widget data-csrf="<?php echo getCSRFToken(); ?>" style="margin:8px 10px 4px;">
                 <?php if (\AnamService::active()): ?>
@@ -121,7 +121,7 @@ $greg_readiness = $greg_readiness ?? null;
                 </div>
                 <?php endif; ?>
                 <?php if (is_array($greg_readiness) && (int) $greg_readiness['score'] < 100): ?>
-                <!-- The handover gap, where Greg is used: the settings page has
+                <!-- The handover gap, where Aster is used: the settings page has
                      the full card; this is the one-line reminder and a link. -->
                 <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px; padding: 4px 7px; border-radius: 6px; font-size: 11px; background: var(--bg-main); border: 1px solid var(--border-color);">
                     <span style="font-weight: 700; color: var(--warning);"><?php echo (int) $greg_readiness['score']; ?>%</span>

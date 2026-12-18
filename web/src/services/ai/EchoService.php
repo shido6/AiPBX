@@ -6,7 +6,7 @@
  *   - this server's own numbers (EchoReporter: CDRs, captured SIP), and
  *   - Sipfront's test runs (SipfrontClient), when keys are entered.
  *
- * Greg reads a compact summary of both before he answers a question, so he
+ * Aster reads a compact summary of both before he answers a question, so he
  * can say "the carrier test failed at 14:02 with a 503, and this PBX logged
  * 3 calls at that minute" instead of guessing. Echo is read-only: the only
  * write path is saving settings (audited), and the only Sipfront call that
@@ -88,7 +88,7 @@ class EchoService
     }
 
     /**
-     * A compact, deterministic context block for Greg's prompt. Never throws:
+     * A compact, deterministic context block for Aster's prompt. Never throws:
      * a broken Sipfront call becomes one line of context, not a failed reply.
      */
     public static function promptContext(int $runLimit = 3): string
@@ -117,7 +117,7 @@ class EchoService
         require_once __DIR__ . '/../SshAccessService.php';
         $hep = HepSettingsService::settings();
         // An external collector can be HOMER or VoIPmonitor too; a UI address
-        // is enough to know the administrator wants Greg to point people there.
+        // is enough to know the administrator wants Aster to point people there.
         $assist = in_array($hep['provider'], ['homer', 'voipmonitor'], true)
             || $hep['mode'] === 'both'
             || ($hep['mode'] === 'external' && $hep['ui_url'] !== '');
@@ -138,7 +138,7 @@ class EchoService
                     ? ' — you cannot query it from this chat; when a Call-ID is involved, point the administrator to the UI and that Call-ID, and never claim you looked.'
                     : '');
         }
-        // Greg should know whether this host can actually carry the collectors
+        // Aster should know whether this host can actually carry the collectors
         // before he suggests installing HOMER, VoIPmonitor or both.
         try {
             $compute = HepComputeService::measure();
@@ -158,7 +158,7 @@ class EchoService
         } catch (\Throwable $e) {
             // Capacity is context, never a reason for a reply to fail.
         }
-        // The Health page already watches the configured collectors; Greg
+        // The Health page already watches the configured collectors; Aster
         // quotes that stored result instead of inventing a second probe.
         $health = HepSettingsService::lastHealth();
         if ($health !== null) {
@@ -169,7 +169,7 @@ class EchoService
             $lines[] = '- Collector health: no stored check yet. Admin → Health checks runs it every 15 minutes; you cannot run it from this chat.';
         }
         if ($assist) {
-            // Setup help uses the same commands the Echo page shows, so Greg
+            // Setup help uses the same commands the Echo page shows, so Aster
             // cannot drift from what the administrator can actually copy.
             $lines[] = '- Collector setup help: you may walk the administrator through HOMER 7'
                 . ' (Asterisk sends HEP to the collector; the page command is `' . HepSettingsService::homerCommand() . '`)'
