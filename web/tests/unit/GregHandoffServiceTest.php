@@ -11,7 +11,7 @@ require_once __DIR__ . '/../../src/services/GregHandoffService.php';
  * written down when the shift changes.
  *
  * These tests pin the contract: the clock decides, a manual handoff lasts only
- * until the next edge of the quiet window, the handoff lands in AGENTS.md and
+ * until the next edge of the relief window, the handoff lands in AGENTS.md and
  * the captain's log once (not once per message), the administrator's own words
  * in AGENTS.md survive, and no relief engineer means no handoff.
  */
@@ -27,7 +27,7 @@ final class GregHandoffServiceTest extends TestCase
         $_SESSION = ['user_id' => 1, 'username' => 'tester', 'user_role' => 'admin'];
         $this->settings([
             'enabled' => '1', 'name' => 'Greg', 'model_source' => 'bigpickle',
-            'quiet_hours' => '22:00-07:00',
+            'quiet_hours' => '22:00-07:00', 'relief_hours' => '22:00-07:00',
             'relief_enabled' => '1', 'relief_name' => 'Mahir Gul', 'relief_model_source' => 'system',
         ]);
         GregHandoffService::clear();
@@ -57,13 +57,13 @@ final class GregHandoffServiceTest extends TestCase
         }
     }
 
-    /** A quiet window that contains right now. */
+    /** A relief window that contains right now. */
     private function quietNow(): string
     {
         return date('H:i', time() - 60) . '-' . date('H:i', time() + 3600);
     }
 
-    /** A quiet window that starts later, so right now is daytime. */
+    /** A relief window that starts later, so right now is daytime. */
     private function quietLater(): string
     {
         return date('H:i', time() + 1800) . '-' . date('H:i', time() + 3600);
@@ -74,15 +74,30 @@ final class GregHandoffServiceTest extends TestCase
     public function testTheClockAndTheSettingDecideWhoIsOnDuty(): void
     {
         // "Daytime" must be said, not assumed: setUp's 22:00-07:00 default is
-        // the quiet window at night, so the suite used to fail after 22:00.
-        $this->settings(['quiet_hours' => $this->quietLater()]);
+        // the relief window at night, so the suite used to fail after 22:00.
+        $this->settings(['relief_hours' => $this->quietLater()]);
         $this->assertSame('greg', GregHandoffService::scheduled(), 'daytime is Greg');
-        $this->settings(['quiet_hours' => $this->quietNow()]);
-        $this->assertSame('relief', GregHandoffService::scheduled(), 'quiet hours are the relief engineer');
+        $this->settings(['relief_hours' => $this->quietNow()]);
+        $this->assertSame('relief', GregHandoffService::scheduled(), 'relief hours are the relief engineer');
         $this->settings(['relief_enabled' => '0']);
         $this->assertSame('greg', GregHandoffService::scheduled(), 'no relief engineer means Greg covers everything');
         $this->settings(['relief_enabled' => '1', 'enabled' => '0']);
         $this->assertSame('greg', GregHandoffService::scheduled(), 'nobody is on duty while Greg is switched off');
+    }
+
+    public function testQuietHoursDoNotMoveTheReliefEngineer(): void
+    {
+        // Notification quiet hours and relief staffing are separate windows.
+        $this->settings([
+            'quiet_hours' => $this->quietNow(),
+            'relief_hours' => $this->quietLater(),
+        ]);
+        $this->assertSame('greg', GregHandoffService::scheduled(),
+            'quiet hours alone must not call the relief engineer');
+
+        $this->settings(['relief_hours' => $this->quietNow()]);
+        $this->assertSame('relief', GregHandoffService::scheduled(),
+            'the relief schedule alone decides the handoff');
     }
 
     // -------------------------------------------------------------- handoff
@@ -90,21 +105,21 @@ final class GregHandoffServiceTest extends TestCase
     public function testTheHandoffIsWrittenIntoAgentsAndTheCaptainsLog(): void
     {
         // Daytime baseline: Greg has the phones.
-        $this->settings(['quiet_hours' => $this->quietLater()]);
+        $this->settings(['relief_hours' => $this->quietLater()]);
         $this->assertNull(GregHandoffService::ensure(), 'the first observation is silent');
 
         // Night falls.
-        $this->settings(['quiet_hours' => $this->quietNow()]);
+        $this->settings(['relief_hours' => $this->quietNow()]);
         $change = GregHandoffService::ensure();
         $this->assertNotNull($change);
         $this->assertSame('Greg', $change['from']);
         $this->assertSame('Mahir Gul', $change['to']);
-        $this->assertStringContainsString('quiet hours', $change['reason']);
+        $this->assertStringContainsString('relief hours', $change['reason']);
 
         $agents = GregJournal::agents();
         $this->assertStringContainsString('## Handoffs', $agents);
         $this->assertStringContainsString('Greg → Mahir Gul', $agents);
-        $this->assertStringContainsString('quiet hours', $agents);
+        $this->assertStringContainsString('relief hours', $agents);
         $this->assertSame(1, count(GregJournal::handoffs()));
 
         $log = GregJournal::recentText(40);
@@ -118,9 +133,9 @@ final class GregHandoffServiceTest extends TestCase
 
     public function testTheSameHandoffIsNotWrittenTwice(): void
     {
-        $this->settings(['quiet_hours' => $this->quietLater()]);
+        $this->settings(['relief_hours' => $this->quietLater()]);
         GregHandoffService::ensure();
-        $this->settings(['quiet_hours' => $this->quietNow()]);
+        $this->settings(['relief_hours' => $this->quietNow()]);
         GregHandoffService::ensure();
 
         $this->assertNull(GregHandoffService::ensure(), 'the second message must not repeat it');
@@ -132,11 +147,11 @@ final class GregHandoffServiceTest extends TestCase
 
     public function testTheMorningHandsThePhonesBack(): void
     {
-        $this->settings(['quiet_hours' => $this->quietLater()]);
+        $this->settings(['relief_hours' => $this->quietLater()]);
         GregHandoffService::ensure();   // daytime baseline: Greg on duty
-        $this->settings(['quiet_hours' => $this->quietNow()]);
+        $this->settings(['relief_hours' => $this->quietNow()]);
         GregHandoffService::ensure();   // night
-        $this->settings(['quiet_hours' => $this->quietLater()]);
+        $this->settings(['relief_hours' => $this->quietLater()]);
 
         $change = GregHandoffService::ensure();   // morning
         $this->assertNotNull($change);
@@ -151,9 +166,9 @@ final class GregHandoffServiceTest extends TestCase
     public function testTheAdministratorsOwnWordsInAgentsSurviveTheHandoffs(): void
     {
         GregJournal::saveAgents("# House rules\n\nNever touch the main trunk before 9.\n");
-        $this->settings(['quiet_hours' => $this->quietLater()]);
+        $this->settings(['relief_hours' => $this->quietLater()]);
         GregHandoffService::ensure();
-        $this->settings(['quiet_hours' => $this->quietNow()]);
+        $this->settings(['relief_hours' => $this->quietNow()]);
         GregHandoffService::ensure();
 
         $agents = GregJournal::agents();
@@ -166,7 +181,7 @@ final class GregHandoffServiceTest extends TestCase
 
     public function testAManualHandoffOverridesTheScheduleUntilTheNextEdge(): void
     {
-        $this->settings(['quiet_hours' => $this->quietLater()]);
+        $this->settings(['relief_hours' => $this->quietLater()]);
         $this->assertSame('greg', GregHandoffService::onDuty());
 
         GregHandoffService::handOff();
@@ -186,7 +201,7 @@ final class GregHandoffServiceTest extends TestCase
 
     public function testAnExpiredManualHandoffReleasesThePhonesToTheSchedule(): void
     {
-        $this->settings(['quiet_hours' => $this->quietLater()]);
+        $this->settings(['relief_hours' => $this->quietLater()]);
         GregHandoffService::handOff(time() - 1);
         $this->assertSame('greg', GregHandoffService::onDuty(),
             'past its edge, the schedule is back in charge');
@@ -206,7 +221,7 @@ final class GregHandoffServiceTest extends TestCase
 
     public function testTurningTheReliefEngineerOffEndsTheHandoff(): void
     {
-        $this->settings(['quiet_hours' => $this->quietLater()]);
+        $this->settings(['relief_hours' => $this->quietLater()]);
         GregHandoffService::handOff();
         $this->assertSame('relief', GregHandoffService::onDuty());
 

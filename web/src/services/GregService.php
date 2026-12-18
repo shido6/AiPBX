@@ -35,6 +35,7 @@ require_once __DIR__ . '/GregBrief.php';
 require_once __DIR__ . '/GregSystems.php';
 require_once __DIR__ . '/GregOnboardingService.php';
 require_once __DIR__ . '/GregHandoffService.php';
+require_once __DIR__ . '/GregTurnService.php';
 require_once __DIR__ . '/GregCouncilService.php';
 require_once __DIR__ . '/GregDelegationService.php';
 require_once __DIR__ . '/GregObservabilityService.php';
@@ -50,6 +51,7 @@ class GregService
     public const DEFAULT_RELIEF = 'Mahir Gul';
     public const SOURCES = ['bigpickle', 'system', 'ling'];
     public const QUIET_DEFAULT = '22:00-07:00';
+    public const RELIEF_DEFAULT = '22:00-07:00';
     public const LING_MODEL = 'inclusionai/ling-3.0-flash:free';
     private const DEDUPE_WINDOW = 21600;   // 6 h — one notice per key per window
     private const CHAT_HISTORY_MAX = 12;
@@ -65,11 +67,15 @@ class GregService
         $quiet = (string) getSystemSetting('greg.quiet_hours', self::QUIET_DEFAULT);
         $reliefStored = trim((string) getSystemSetting('greg.relief_name', ''));
         $reliefSource = (string) getSystemSetting('greg.relief_model_source', 'system');
+        // Relief staffing and notification quiet hours are separate policies.
+        // Existing installs fall back to the notification window until they
+        // save the new field once; after that the two windows move independently.
+        $reliefHours = (string) getSystemSetting('greg.relief_hours', $quiet);
         return [
             'enabled'      => getSystemSetting('greg.enabled', '0') === '1',
             'name'         => $name,
             'model_source' => in_array($source, self::SOURCES, true) ? $source : 'bigpickle',
-            // The relief engineer covers quiet hours. He is his own engineer:
+            // The relief engineer covers the relief window. He is his own engineer:
             // his own name and his own model source, so the night is answered
             // by a different provider (and, where that provider is configured
             // separately, a different key) when the administrator wants one.
@@ -91,6 +97,7 @@ class GregService
             // an outbound route for new calls. Off here means observe only.
             'auto_fix'     => getSystemSetting('greg.auto_fix', '1') === '1',
             'quiet_hours'  => preg_match('/^\d{2}:\d{2}-\d{2}:\d{2}$/', $quiet) ? $quiet : self::QUIET_DEFAULT,
+            'relief_hours' => preg_match('/^\d{2}:\d{2}-\d{2}:\d{2}$/', $reliefHours) ? $reliefHours : self::RELIEF_DEFAULT,
         ];
     }
 
@@ -134,6 +141,10 @@ class GregService
         if (!in_array($reliefSource, self::SOURCES, true)) {
             $reliefSource = 'system';
         }
+        $reliefHours = trim((string) ($post['greg_relief_hours'] ?? $s['relief_hours']));
+        if (!preg_match('/^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/', $reliefHours)) {
+            throw new CloudAiException(t('ai_voip_engineer.err_relief_hours'));
+        }
         $up = getDB()->prepare(
             'INSERT INTO sys_settings (setting_key, setting_value) VALUES (?, ?)
              ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)'
@@ -147,6 +158,7 @@ class GregService
             'greg.notice_email' => !empty($post['greg_notice_email']) ? '1' : '0',
             'greg.auto_fix'     => !empty($post['greg_auto_fix']) ? '1' : '0',
             'greg.quiet_hours'  => $quiet,
+            'greg.relief_hours' => $reliefHours,
             'greg.relief_enabled' => !empty($post['greg_relief_enabled']) ? '1' : '0',
             'greg.relief_name'    => $relief,
             'greg.relief_model_source' => $reliefSource,
@@ -192,7 +204,7 @@ class GregService
     /**
      * Who is on duty right now, and on which model source.
      *
-     * Greg by day, the relief engineer during quiet hours — whoever it is, the
+     * Greg by day, the relief engineer during the relief window — whoever it is, the
      * name, the source and the persona change together, because two engineers
      * on the same provider are one perspective, and the point of a handoff is
      * the second one.
@@ -290,7 +302,7 @@ TXT;
      *
      * @return array{success: bool, message?: string, error?: string}
      */
-    public static function chatSend(string $question): array
+    public static function chatSend(string $question, string $turnId = '', string $actionId = ''): array
     {
         $q = trim($question);
         if ($q === '') {
@@ -300,10 +312,39 @@ TXT;
         if (!$s['enabled']) {
             return ['success' => false, 'error' => t('greg.err_disabled')];
         }
-        // If it is quiet hours and the relief engineer has not been introduced
-        // to this page yet, the handoff is written down before anyone speaks.
+
+        // A turn is claimed before any model call. The same turn_id returns
+        // the first answer; a second turn cannot reuse the same action_id.
+        $turnId = GregTurnService::normalizeKey($turnId);
+        if ($turnId === '') {
+            $turnId = GregTurnService::newKey();
+        }
+        $actionId = GregTurnService::normalizeKey($actionId);
         GregHandoffService::ensure();
         $duty = self::onDuty();
+        $cached = GregTurnService::begin($turnId, $actionId, $q, $duty);
+        if ($cached !== null) {
+            return $cached;
+        }
+
+        try {
+            $out = self::chatTurn($q, $duty);
+            $source = (string) ($out['_model_source'] ?? $duty['source']);
+            unset($out['_model_source'], $out['_reviewer_source']);
+            GregTurnService::finish($turnId, $out, $duty, $source);
+            $out['turn_id'] = $turnId;
+            $out['action_id'] = $actionId;
+            return $out;
+        } catch (\Throwable $e) {
+            GregTurnService::fail($turnId, $e->getMessage(), $duty);
+            throw $e;
+        }
+    }
+
+    /** The turn body; chatSend() owns the ledger and the audit identity. */
+    private static function chatTurn(string $q, array $duty): array
+    {
+        $s = self::settings();
         $hist = $_SESSION['greg_chat'] ?? [];
         $hist[] = ['role' => 'user', 'content' => $q];
         $hist = array_slice($hist, -self::CHAT_HISTORY_MAX);
@@ -315,7 +356,7 @@ TXT;
         if ($healthReply !== null) {
             $hist[] = ['role' => 'assistant', 'content' => $healthReply];
             $_SESSION['greg_chat'] = array_slice($hist, -self::CHAT_HISTORY_MAX);
-            return ['success' => true, 'message' => $healthReply];
+            return ['success' => true, 'message' => $healthReply, '_model_source' => 'rules'];
         }
 
         // His first week: without a handover document he asks the six questions
@@ -325,7 +366,7 @@ TXT;
         if ($onboardingReply !== null) {
             $hist[] = ['role' => 'assistant', 'content' => $onboardingReply];
             $_SESSION['greg_chat'] = array_slice($hist, -self::CHAT_HISTORY_MAX);
-            return ['success' => true, 'message' => $onboardingReply];
+            return ['success' => true, 'message' => $onboardingReply, '_model_source' => 'rules'];
         }
 
         // Greg's workshop: when the question is plainly "add a tool" (or
@@ -342,7 +383,7 @@ TXT;
                 . "\n\n" . $proposal['output'] . "\n\n" . t('greg.oc_review');
             $hist[] = ['role' => 'assistant', 'content' => $reply];
             $_SESSION['greg_chat'] = array_slice($hist, -self::CHAT_HISTORY_MAX);
-            return ['success' => true, 'message' => $reply];
+            return ['success' => true, 'message' => $reply, '_model_source' => 'opencode'];
         }
 
         $prompt = self::promptFor($q, $hist);
@@ -441,6 +482,7 @@ TXT;
                 'update', $_SESSION['user_id'] ?? null);
         }
         if ($council !== null) {
+            $out['_reviewer_source'] = self::counterpart($duty)['source'];
             $out['council'] = [
                 'reviewed' => $council['reviewed'],
                 'agreed' => $council['agreed'],
@@ -667,11 +709,21 @@ TXT;
         return ['id' => $id];
     }
 
-    /** True inside the configured quiet window (may cross midnight). */
+    /** True inside the configured notification quiet window (may cross midnight). */
     public static function quietHoursNow(?int $ts = null): bool
     {
-        $q = self::settings()['quiet_hours'];
-        if (!preg_match('/^(\d{2}:\d{2})-(\d{2}:\d{2})$/', $q, $m)) {
+        return self::windowNow(self::settings()['quiet_hours'], $ts);
+    }
+
+    /** True inside the relief engineer's own shift window. */
+    public static function reliefHoursNow(?int $ts = null): bool
+    {
+        return self::windowNow(self::settings()['relief_hours'], $ts);
+    }
+
+    private static function windowNow(string $window, ?int $ts = null): bool
+    {
+        if (!preg_match('/^(\d{2}:\d{2})-(\d{2}:\d{2})$/', $window, $m)) {
             return false;
         }
         $t = date('H:i', $ts ?? time());

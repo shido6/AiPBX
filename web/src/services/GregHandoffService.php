@@ -1,12 +1,12 @@
 <?php
 /**
- * The relief engineer: who has the phones when Greg is asleep.
+ * The relief engineer: who has the phones when Greg is off duty.
  *
- * Greg's quiet hours already exist — the window in which he does not mail
- * anyone. The same window is when a second engineer takes over: Mahir Gul, the
- * relief VoIP engineer, who reads Greg's handover (the onboarding brief,
- * AGENTS.md, the captain's log) and answers with his own model source, so the
- * night is covered by a different pair of eyes rather than a silent assistant.
+ * Greg's relief window is its own setting — the window in which the relief
+ * engineer, if configured, takes over. He reads Greg's handover (the onboarding
+ * brief, AGENTS.md, the captain's log) and answers with his own model source,
+ * so the shift is covered by a different pair of eyes rather than a silent
+ * assistant.
  *
  * A handoff is a real event, not a label: both engineers must be able to see
  * what changed and why, so it is written to AGENTS.md (the part Greg reads
@@ -16,7 +16,7 @@
  *
  * The administrative decision lives in the session and the settings; the clock
  * decides the schedule. A manual handoff lasts until the next edge of the
- * quiet window, after which the schedule is back in charge.
+ * relief window, after which the schedule is back in charge.
  */
 
 require_once __DIR__ . '/GregJournal.php';
@@ -62,7 +62,7 @@ class GregHandoffService
         if (!$settings['enabled'] || !$settings['relief_enabled']) {
             return 'greg';
         }
-        return GregService::quietHoursNow() ? 'relief' : 'greg';
+        return GregService::reliefHoursNow() ? 'relief' : 'greg';
     }
 
     /** The engineer actually on duty, honouring a manual handoff until it lapses. */
@@ -108,14 +108,14 @@ class GregHandoffService
 
     /**
      * Hand the phones to the relief engineer now, until the next edge of the
-     * quiet window. Refused when no relief engineer is configured.
+     * relief window. Refused when no relief engineer is configured.
      */
     public static function handOff(?int $until = null): array
     {
         return self::manual('relief', $until);
     }
 
-    /** Take them back until the next edge of the quiet window. */
+    /** Take them back until the next edge of the relief window. */
     public static function takeBack(?int $until = null): array
     {
         return self::manual('greg', $until);
@@ -148,8 +148,8 @@ class GregHandoffService
     /** The next quiet-hours edge — the moment the schedule takes over again. */
     public static function nextEdge(): int
     {
-        $quiet = GregService::settings()['quiet_hours'];
-        if (!preg_match('/^(\d{2}):(\d{2})-(\d{2}):(\d{2})$/', $quiet, $m)) {
+        $relief = GregService::settings()['relief_hours'];
+        if (!preg_match('/^(\d{2}):(\d{2})-(\d{2}):(\d{2})$/', $relief, $m)) {
             return time() + 3600;
         }
         $midnight = (int) strtotime('today 00:00');
@@ -172,9 +172,9 @@ class GregHandoffService
         if ($state !== null && $state['manual'] === $engineer && $state['manual_until'] > time()) {
             return t('ai_voip_engineer.handoff_manual');
         }
-        $quiet = GregService::settings()['quiet_hours'];
+        $relief = GregService::settings()['relief_hours'];
         if ($engineer === 'relief') {
-            return sprintf(t('ai_voip_engineer.handoff_quiet'), $quiet);
+            return sprintf(t('ai_voip_engineer.handoff_relief_hours'), $relief);
         }
         return t('ai_voip_engineer.handoff_back');
     }

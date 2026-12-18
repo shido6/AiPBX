@@ -27,7 +27,11 @@ try {
     if ($action === 'chat') {
         // The session stays open: chatSend() stores the 12-message history in
         // it, and a write after session_write_close() would be discarded.
-        $result = GregService::chatSend((string) ($_POST['message'] ?? ''));
+        $result = GregService::chatSend(
+            (string) ($_POST['message'] ?? ''),
+            (string) ($_POST['turn_id'] ?? ''),
+            (string) ($_POST['action_id'] ?? '')
+        );
         session_write_close();
         echo json_encode($result, JSON_UNESCAPED_UNICODE);
     } elseif ($action === 'mark_read') {
